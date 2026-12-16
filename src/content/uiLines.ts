@@ -57,6 +57,7 @@ export const UI = {
   holamMale: 'חוֹלָם מָלֵא', holamHaser: 'חוֹלָם חָסֵר',
   welcomeMap: 'זאת המפה של המסע שלנו. כל תחנה היא עולם חדש!',
   firstStation: 'התחנה הראשונה מחכה לנו. לחצו על הבית של האותיות!',
+  earlierOpen: 'גם כל התחנות שלפני פתוחות. אפשר לחזור אליהן מתי שרוצים, לתרגל אותיות וניקוד, לשחק במשחקים ולאסוף עוד כוכבים ופרסים לבית של אותי!',
   micHeard: 'שמעתי אתכם קוראים בקול! איזה כיף!',
   micNothing: 'לא שמעתי הפעם. אפשר לנסות שוב, בקול רם!',
   micDenied: 'אין לנו מיקרופון עכשיו, וזה בסדר גמור. ממשיכים לשחק!',
@@ -65,3 +66,6 @@ export const UI = {
   finaleLocked: 'משימת הסיום תיפתח כשתסיימו את כל המשחקים בעולם.',
   stationLocked: 'התחנה הזאת עוד נעולה. נשלים קודם את התחנה הזוהרת!',
 };
+
+/** First map visit of a child whose parent chose to start further on (see ProfileCreate). */
+export const startHereLine = (world: string) => `מתחילים ב${world}! לחצו על התחנה הזוהרת.`;

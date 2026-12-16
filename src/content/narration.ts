@@ -1,6 +1,6 @@
 /** Everything the narrator may say (for pre-recording / generation). See tools/gen_narration.py */
 import { PHRASES, audioText } from './phrases';
-import { UI } from './uiLines';
+import { UI, startHereLine } from './uiLines';
 import { LETTERS } from './letters';
 import { SYLLABLES } from './syllables';
 import { WORDS } from './words';
@@ -20,7 +20,7 @@ export function allNarration(): NarrationItem[] {
   Object.values(UI).forEach((t) => add(t, 'ui'));
   Object.values(INSTR).forEach((t) => add(t, 'instruction'));
   STATIONS.forEach((s) => {
-    add(s.title, 'station'); add(s.world, 'station'); s.intro.forEach((t) => add(t, 'station')); add(s.finaleIntro, 'station'); add(s.reward.medalName, 'station');
+    add(s.title, 'station'); add(s.world, 'station'); if (s.n > 1) add(startHereLine(s.world), 'ui'); s.intro.forEach((t) => add(t, 'station')); add(s.finaleIntro, 'station'); add(s.reward.medalName, 'station');
     s.activities.forEach((a) => { add(a.intro, 'activity'); add(a.title, 'activity'); (a.props?.words ?? []).forEach((w: string) => add(w, 'word')); });
   });
   Object.values(VOWELS).forEach((v) => add(v.name, 'vowel'));

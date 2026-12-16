@@ -2,12 +2,12 @@ import { AnimatePresence, motion, useAnimationControls } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { go } from '../game/nav';
 import { useProfile, updateProfile, getState } from '../progress/store';
-import { STATIONS } from '../stations/stations';
+import { STATIONS, stationByN } from '../stations/stations';
 import { Ambient, Butterfly } from '../animations/Ambient';
 import { Otti, useOttiMood } from '../characters/Otti';
 import { avatarImg, Icon, Img, ProfileChip, RoundButton, speakLine, say, SpeechBubble } from '../components/ui';
 import { PHRASES } from '../content/phrases';
-import { UI } from '../content/uiLines';
+import { UI, startHereLine } from '../content/uiLines';
 import { sfx } from '../audio/sfx';
 import { requestMusic } from '../audio/music';
 import { narrator } from '../audio/narrator';
@@ -61,7 +61,12 @@ export function MapScene() {
         await speakLine(PHRASES.newStationOpen);
         return;
       }
-      if (profile.totalStars === 0 && profile.stations[1].done.length === 0) {
+      const noProgress = profile.totalStars === 0 && STATIONS.every((s) => profile.stations[s.n].done.length === 0);
+      if (noProgress && current > 1) {
+        // the parent chose a later starting station: point there, and mention the open earlier stations
+        playMood('wave', 2500);
+        await say(UI.welcomeMap); await say(startHereLine(stationByN(current).world)); await say(UI.earlierOpen);
+      } else if (noProgress) {
         playMood('wave', 2500);
         await say(UI.welcomeMap); await say(UI.firstStation);
       } else if (!greetedThisSession) {
