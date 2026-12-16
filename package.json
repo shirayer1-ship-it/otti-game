@@ -1,0 +1,33 @@
+{
+  "name": "otti-reading-journey",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "e2e": "node tests/e2e/smoke.mjs",
+    "narration:list": "node tools/dump_content.mjs",
+    "narration:gen": "node tools/dump_content.mjs && python3 tools/gen_narration.py",
+    "assets:gen": "python3 tools/gen_assets.py tools/scenes.json && python3 tools/words_manifest.py && python3 tools/gen_assets.py tools/words.json"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.3",
+    "howler": "^2.2.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@types/howler": "^2.2.13",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

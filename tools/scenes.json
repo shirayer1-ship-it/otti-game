@@ -1,0 +1,728 @@
+[
+{
+"id": "map",
+"dir": "bg",
+"prompt": "wide panoramic landscape of a magical sunny meadow seen slightly from above, a very large open flat bright green lawn filling the whole middle and lower part of the image (empty, no paths, no objects in the middle), a huge leafy tree framing the left edge, a small sparkling waterfall with rocks and a stream at the right edge, rolling hills and round trees in the distance at the top, blue sky with fluffy clouds in the top strip, little flowers at the edges",
+"ar": "16:9"
+},
+{
+"id": "intro",
+"dir": "bg",
+"prompt": "magical twilight forest clearing with glowing fireflies, giant soft mushrooms, sparkly purple and turquoise light, cozy and wondrous, empty center stage on grass",
+"ar": "16:9"
+},
+{
+"id": "s1",
+"dir": "bg",
+"prompt": "cozy magical cottage interior for a children's game, wooden floor, warm lamps, shelves with toys, round window, colorful rug, drawers, plants, wide empty floor in the center, warm golden light",
+"ar": "16:9"
+},
+{
+"id": "s2",
+"dir": "bg",
+"prompt": "cheerful toy hospital clinic room for little creatures, pastel turquoise walls, small beds with patterned blankets, medicine cabinet with colorful bottles, a doctor's desk, big window with sun, empty floor in the center",
+"ar": "16:9"
+},
+{
+"id": "s3",
+"dir": "bg",
+"prompt": "magical park with a little toy train track looping around, wooden benches, round trees, lamp posts, a gazebo, gentle hills, flowers, late afternoon sun, empty grass area in the center",
+"ar": "16:9"
+},
+{
+"id": "s4",
+"dir": "bg",
+"prompt": "whimsical funhouse hall of magic mirrors with curvy ornate mirror frames on purple and pink walls, floating soap bubbles, sparkly lights, checkered floor, empty center",
+"ar": "16:9"
+},
+{
+"id": "s5",
+"dir": "bg",
+"prompt": "magical space observatory at night: a dome with a big brass telescope at the side, deep purple starry sky with colorful planets, nebula and moons, glowing stars, empty sky in the center",
+"ar": "16:9"
+},
+{
+"id": "s6",
+"dir": "bg",
+"prompt": "bright tropical beach kingdom with sandcastles, turquoise sea waves on the right, seashells, starfish, palm trees, buckets and spades, sunny sky, wide empty sand in the center",
+"ar": "16:9"
+},
+{
+"id": "s7",
+"dir": "bg",
+"prompt": "cute pastel ice cream shop street with a striped purple awning stall on the left, ice cream signs without text, candy colored houses, sunny day, empty cobblestone plaza in the center",
+"ar": "16:9"
+},
+{
+"id": "s8",
+"dir": "bg",
+"prompt": "magical library with tall wooden bookshelves, floating glowing books, spiral staircase, warm candlelight, sparkles in the air, a reading nook, empty center floor",
+"ar": "16:9"
+},
+{
+"id": "s9",
+"dir": "bg",
+"prompt": "whimsical village square of round colorful mushroom shaped houses with round doors, bunting flags, a fountain, cobblestones, rolling hills behind, sunny, empty plaza in the center",
+"ar": "16:9"
+},
+{
+"id": "s10",
+"dir": "bg",
+"prompt": "fairy tale story kingdom: a castle on a hill made of giant stacked books, winding road, rainbow, floating islands, golden light, wide empty meadow in the foreground",
+"ar": "16:9"
+},
+{
+"id": "house",
+"dir": "bg",
+"prompt": "cozy round bedroom interior of a cute little monster: curved pastel turquoise walls, big round window with sky view, wooden floor, completely empty room with no furniture, soft daylight",
+"ar": "16:9"
+},
+{
+"id": "race",
+"dir": "bg",
+"prompt": "cartoon racing road winding through green hills seen from the side, flat road along the bottom, blue sky, trees and flowers, side scroller game background",
+"ar": "16:9"
+},
+{
+"id": "sea",
+"dir": "bg",
+"prompt": "underwater ocean scene, turquoise water, colorful coral reef at the bottom, light rays from the surface, bubbles, empty open water in the middle",
+"ar": "16:9"
+},
+{
+"id": "sky",
+"dir": "bg",
+"prompt": "cheerful sky with fluffy clouds and floating little grassy islands, sunny, side scroller game background",
+"ar": "16:9"
+},
+{
+"id": "night",
+"dir": "bg",
+"prompt": "starry night sky over a calm meadow, purple and blue, crescent moon, fireflies, peaceful",
+"ar": "16:9"
+},
+{
+"id": "m1",
+"dir": "map",
+"prompt": "cute small cottage with a red tiled roof, a round window and a wooden door, small bushes",
+"ar": "1:1",
+"key": "white",
+"size": 560
+},
+{
+"id": "m2",
+"dir": "map",
+"prompt": "cute small white clinic building with a big red cross on the roof and a stethoscope sign, rounded",
+"ar": "1:1",
+"key": "green",
+"size": 560
+},
+{
+"id": "m3",
+"dir": "map",
+"prompt": "park corner with a wooden bench, a round green tree and a lamp post on a little patch of grass",
+"ar": "1:1",
+"key": "white",
+"size": 560
+},
+{
+"id": "m4",
+"dir": "map",
+"prompt": "pink vanity mirror with glowing light bulbs around the frame on a little purple dresser",
+"ar": "1:1",
+"key": "white",
+"size": 560
+},
+{
+"id": "m5",
+"dir": "map",
+"prompt": "golden brass telescope on a tripod with a small starry night cloud behind it",
+"ar": "1:1",
+"key": "white",
+"size": 560
+},
+{
+"id": "m6",
+"dir": "map",
+"prompt": "sandcastle with towers and a pink flag, a blue bucket and spade",
+"ar": "1:1",
+"key": "white",
+"size": 560
+},
+{
+"id": "m7",
+"dir": "map",
+"prompt": "ice cream stand cart with a purple striped awning and big ice cream cones",
+"ar": "1:1",
+"key": "white",
+"size": 560
+},
+{
+"id": "m8",
+"dir": "map",
+"prompt": "big open magic storybook with glowing pages and sparkles",
+"ar": "1:1",
+"key": "white",
+"size": 560
+},
+{
+"id": "m9",
+"dir": "map",
+"prompt": "two big glossy speech bubbles, one purple and one turquoise, with three dots",
+"ar": "1:1",
+"key": "green",
+"size": 560
+},
+{
+"id": "m10",
+"dir": "map",
+"prompt": "open fairy tale picture book with a castle popping up and a golden trophy beside it",
+"ar": "1:1",
+"key": "white",
+"size": 560
+},
+{
+"id": "chest",
+"dir": "props",
+"prompt": "closed wooden treasure chest with gold trim",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "chest_open",
+"dir": "props",
+"prompt": "open treasure chest overflowing with glowing gold coins and gems",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "medal",
+"dir": "props",
+"prompt": "shiny gold medal with a purple ribbon and a star",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "trophy",
+"dir": "props",
+"prompt": "shiny golden trophy cup with a star",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "rocket",
+"dir": "props",
+"prompt": "cute cartoon rocket ship with round windows, purple and turquoise, side view pointing up",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "ship",
+"dir": "props",
+"prompt": "cute small cartoon spaceship, round, turquoise and purple, side view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "car",
+"dir": "props",
+"prompt": "cute cartoon race car side view facing left, purple with turquoise stripes",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "train",
+"dir": "props",
+"prompt": "cute cartoon steam locomotive side view facing left, purple and turquoise",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "wagon",
+"dir": "props",
+"prompt": "cute cartoon open train wagon side view, yellow, empty",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "monster1",
+"dir": "props",
+"prompt": "cute small fluffy round orange monster with a big open hungry mouth",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "monster2",
+"dir": "props",
+"prompt": "cute small round blue monster with horns and a big open hungry mouth",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "monster3",
+"dir": "props",
+"prompt": "cute small round pink monster with three eyes and a big open hungry mouth",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "cust1",
+"dir": "props",
+"prompt": "cute cartoon bear cub standing, waving, front view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "cust2",
+"dir": "props",
+"prompt": "cute cartoon penguin standing, happy, front view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "cust3",
+"dir": "props",
+"prompt": "cute cartoon cat standing, happy, front view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "cust4",
+"dir": "props",
+"prompt": "cute cartoon bunny rabbit standing, happy, front view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "villager1",
+"dir": "props",
+"prompt": "cute round yellow blob creature villager with a tiny hat, front view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "villager2",
+"dir": "props",
+"prompt": "cute round pink blob creature villager with a flower on its head, front view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "villager3",
+"dir": "props",
+"prompt": "cute round green blob creature villager with big glasses, front view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "villager4",
+"dir": "props",
+"prompt": "cute round blue blob creature villager with a bow tie, front view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "mirror",
+"dir": "props",
+"prompt": "ornate magic oval mirror with golden swirly frame, glowing purple glass",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "castle",
+"dir": "props",
+"prompt": "big finished sandcastle with four towers, flags, wall and a drawbridge",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "bigcone",
+"dir": "props",
+"prompt": "giant ice cream cone with five colorful scoops stacked and a cherry on top",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "bigbook",
+"dir": "props",
+"prompt": "giant closed magic book with a purple leather cover, gold corners and a glowing star",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "bigbook_open",
+"dir": "props",
+"prompt": "giant open magic book with glowing light bursting from the pages",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "crab",
+"dir": "props",
+"prompt": "cute cartoon red crab",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "shell",
+"dir": "props",
+"prompt": "cute pink seashell",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "bucket",
+"dir": "props",
+"prompt": "blue sand bucket filled with sand",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "fishrod",
+"dir": "props",
+"prompt": "cartoon fishing rod",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "bench",
+"dir": "props",
+"prompt": "wooden park bench",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "planet1",
+"dir": "props",
+"prompt": "cartoon planet with rings, purple",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "planet2",
+"dir": "props",
+"prompt": "cartoon planet, turquoise with craters",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "planet3",
+"dir": "props",
+"prompt": "cartoon planet, orange with stripes",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "stand",
+"dir": "props",
+"prompt": "ice cream stall counter with a purple and white striped awning, front view",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "gate",
+"dir": "props",
+"prompt": "magic stone garden gate with a wooden door closed",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "stone",
+"dir": "props",
+"prompt": "flat round mossy stepping stone seen from the side",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "bubblehouse",
+"dir": "props",
+"prompt": "round mushroom shaped village house with a round door",
+"ar": "1:1",
+"key": "white",
+"size": 640
+},
+{
+"id": "d_bed",
+"dir": "decor",
+"prompt": "cute small kids bed with a purple blanket and star pillow",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_rug",
+"dir": "decor",
+"prompt": "round fluffy rug with turquoise and purple rings, seen from above at an angle",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_aquarium",
+"dir": "decor",
+"prompt": "round fish bowl aquarium with two orange fish and plants",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_plant",
+"dir": "decor",
+"prompt": "potted plant with big round leaves in a yellow pot",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_lamp",
+"dir": "decor",
+"prompt": "cute floor lamp with a mushroom shaped lampshade glowing",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_table",
+"dir": "decor",
+"prompt": "small round wooden table",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_shelf",
+"dir": "decor",
+"prompt": "small bookshelf with colorful books",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_toybox",
+"dir": "decor",
+"prompt": "open toy box with toys",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_picture",
+"dir": "decor",
+"prompt": "framed painting of a rainbow and hills",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_beanbag",
+"dir": "decor",
+"prompt": "purple bean bag chair",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_ball",
+"dir": "decor",
+"prompt": "colorful beach ball",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_teddy",
+"dir": "decor",
+"prompt": "teddy bear sitting",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_rocket",
+"dir": "decor",
+"prompt": "toy rocket",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_guitar",
+"dir": "decor",
+"prompt": "small toy guitar",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_clock",
+"dir": "decor",
+"prompt": "cute round wall clock",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_star",
+"dir": "decor",
+"prompt": "glowing star shaped night light",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_cactus",
+"dir": "decor",
+"prompt": "cute cactus in a pot",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_globe",
+"dir": "decor",
+"prompt": "desk globe",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_drum",
+"dir": "decor",
+"prompt": "toy drum",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_cake",
+"dir": "decor",
+"prompt": "birthday cake with candles",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_balloons",
+"dir": "decor",
+"prompt": "bunch of colorful balloons",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "d_castle",
+"dir": "decor",
+"prompt": "toy castle",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "h_crown",
+"dir": "decor",
+"prompt": "golden crown with gems",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "h_party",
+"dir": "decor",
+"prompt": "party hat with stripes and a pompom",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "h_pirate",
+"dir": "decor",
+"prompt": "pirate hat",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "h_wizard",
+"dir": "decor",
+"prompt": "purple wizard hat with stars",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "h_chef",
+"dir": "decor",
+"prompt": "white chef hat",
+"ar": "1:1",
+"key": "green",
+"size": 480
+},
+{
+"id": "h_cap",
+"dir": "decor",
+"prompt": "red baseball cap",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "h_flower",
+"dir": "decor",
+"prompt": "flower crown",
+"ar": "1:1",
+"key": "white",
+"size": 480
+},
+{
+"id": "h_astro",
+"dir": "decor",
+"prompt": "astronaut helmet",
+"ar": "1:1",
+"key": "green",
+"size": 480
+},
+{
+"id": "h_bow",
+"dir": "decor",
+"prompt": "big pink bow",
+"ar": "1:1",
+"key": "white",
+"size": 480
+}
+]

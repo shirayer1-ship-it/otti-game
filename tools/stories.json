@@ -1,0 +1,212 @@
+[
+{
+"id": "balloon_1",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a single shiny purple balloon tied to a flower in a sunny meadow, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "balloon_2",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a purple balloon flying up into a windy blue sky with swirling wind and leaves, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "balloon_3",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a purple balloon very high in the sky above treetops, seen from the meadow, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "balloon_4",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a cute little blue bird flying down holding the string of a purple balloon in its beak, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "balloon_5",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a cute little blue bird sitting on a branch next to a purple balloon, sunny meadow, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "icecream_1",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a big friendly grey elephant arriving at a pastel ice cream shop counter, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "icecream_2",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a big grey elephant pointing its trunk at ice cream tubs behind a counter, excited, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "icecream_3",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: an extremely tall wobbly tower of colorful ice cream scoops on a cone reaching the ceiling of an ice cream shop, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "icecream_4",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a grey elephant with colorful ice cream scoops splattered on its head, funny, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "icecream_5",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a happy laughing grey elephant eating ice cream with its trunk, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "star_1",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a tiny glowing yellow star with a sparkly trail falling from a purple night sky over the sea, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "star_2",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a tiny glowing star lying on the sand of a beach at night next to a cute red crab, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "star_3",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a tiny sad glowing star with a tear on the beach at night, looking up to the starry sky, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "star_4",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a small rocket ship made of sand decorated with seashells on a beach at night, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "star_5",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a sand rocket launching into a starry night sky with a bright happy star shining above, sparkles, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "book_1",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a cute mischievous purple book with a smiling face on a library shelf among other books, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "book_2",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a purple book with little legs jumping off a library shelf and running away, motion lines, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "book_3",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: many colorful glowing alphabet shaped pieces scattered on a wooden library floor, abstract symbols, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "book_4",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: cute small animals (a bunny, a hedgehog and a bird) collecting colorful glowing pieces into a basket in a library, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "book_5",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: an open glowing magic book with light and sparkles bursting from its pages in a cozy library, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "party_1",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a cozy round bedroom in the morning with sunlight and a calendar with a circled day, a small wrapped present on a table, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "party_2",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: an empty whimsical village square of round mushroom houses with no one around, quiet morning, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "party_3",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: an empty village square with closed round doors and a few hiding shadows behind a fountain, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "party_4",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: cute round colorful blob creatures jumping out from behind houses with confetti and party hats, surprise party, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "party_5",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a festive village party at night with a giant birthday cake, balloons, string lights and dancing blob creatures, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "snow_1",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a cute small camel standing in a warm golden sand desert with dunes and a palm tree, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "snow_2",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a cute small camel sleeping under a palm tree dreaming, a dream bubble with snowy mountains, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "snow_3",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a magical glowing turquoise refrigerator standing in the middle of a sand desert, sparkles, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "snow_4",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: an open magical refrigerator in the desert blasting swirling snowflakes everywhere, a camel surprised, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+},
+{
+"id": "snow_5",
+"dir": "stories",
+"prompt": "storybook illustration, wide cinematic 16:9 scene: a happy camel next to a small snowman standing on desert sand dunes under the sun, leave some empty space on one side",
+"ar": "16:9",
+"size": 1280
+}
+]

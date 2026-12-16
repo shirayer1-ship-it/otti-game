@@ -1,0 +1,7 @@
+node_modules
+dist
+tools/.raw
+*.log
+tests/e2e/out
+__pycache__/
+*.tsbuildinfo

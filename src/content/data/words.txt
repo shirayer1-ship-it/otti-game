@@ -1,0 +1,400 @@
+# מאגר המילים של "אותי – מסע הקריאה שלי"
+# פורמט:  מילה-מנוקדת-עם-מקפים-בין-ההברות | English | קטגוריה | דגלים
+# דגלים:  *  = יש איור (נוצר אוטומטית ב-tools/gen_assets.py)
+#         g  = רקע ירוק בעת יצירת האיור (לחפצים לבנים)
+#         ?  = דורש בדיקה של מומחה/ית לקריאה (ניקוד/הגייה)
+# התחנה המתאימה לכל מילה מחושבת אוטומטית לפי סימני הניקוד שבה (src/content/niqqud.ts).
+# הקטגוריות: animals, food, home, people, nature, toys, body, places, verbs, adjectives, things, transport, words
+
+# ---------- קמץ ופתח ----------
+אַ-בָּא | dad | people | *
+סַ-בָּא | grandpa | people | *
+גַּג | roof | home | *
+דָּג | fish | animals | *
+בָּ-נָ-נָה | banana | food | *
+סַל | basket | home | *
+יָם | sea | nature | *
+יָד | hand | body | *
+כַּף | spoon | home | *
+גַּן | garden | places | *
+צָב | turtle | animals | *
+כַּד | jug | home | *
+חַג | holiday | words | 
+חָ-לָב | milk | food | * g
+זָ-הָב | gold | things | *
+כָּ-נָף | wing | animals | *
+נָ-חָשׁ | snake | animals | *
+עָ-נָן | cloud | nature | * g
+תָּ-מָר | date fruit | food | *
+אַ-נָּ-נָס | pineapple | food | *
+מַ-פָּה | map | things | *
+שַׁ-בָּת | shabbat | words | 
+מַ-תָּ-נָה | gift box | things | *
+חַ-לָּה | challah bread | food | *
+פָּ-נָס | lantern | things | *
+גַּ-מָּד | garden gnome | toys | *
+מַ-גָּשׁ | tray | home | *
+צַ-בָּר | cactus | nature | *
+חַ-סָּה | lettuce | food | *
+שָׁ-פָן | rock hyrax | animals | 
+טַ-בַּ-עַת | ring | things | *
+נַ-עַל | shoe | things | *
+גָּ-מָל | camel | animals | *
+פָּ-רָה | cow | animals | *
+שָׂ-פָה | language | words | 
+חָ-תָן | groom | people | 
+כַּ-לָּה | bride | people | 
+אָ-דָם | person | people | 
+גַּל | wave | nature | *
+דַּף | page | things | 
+פַּח | trash can | home | *
+בַּד | fabric | things | 
+פַּס | stripe | things | 
+צַ-לַּ-חַת | plate | home | *
+מַ-חַט | needle | things | *
+שַׁ-עַר | gate | places | *
+אַ-גָּס | pear | food | *
+בָּ-רָק | lightning | nature | *
+זָ-נָב | tail | animals | 
+מַ-זָּל | luck | words | 
+אָ-בָק | dust | things | 
+פַּ-חַד | fear | words | 
+מָ-נָה | portion | food | 
+חַם | hot | adjectives | 
+קַר | cold | adjectives | 
+קָ-טָן | small | adjectives | 
+חָ-כָם | wise | adjectives | 
+חָ-לָק | smooth | adjectives | 
+צָ-מָא | thirsty | adjectives | 
+רָ-עָב | hungry | adjectives | 
+חָ-זָק | strong | adjectives | 
+שָׁ-קָט | quiet | adjectives | 
+רָץ | runs | verbs | 
+קָם | gets up | verbs | 
+שָׁר | sings | verbs | 
+צָף | floats | verbs | 
+טָס | flies | verbs | 
+בָּא | comes | verbs | 
+סָ-גַר | closed | verbs | 
+פָּ-תַח | opened | verbs | 
+כָּ-תַב | wrote | verbs | 
+אָ-כַל | ate | verbs | 
+שָׁ-תָה | drank | verbs | 
+רָ-קַד | danced | verbs | 
+קָ-רָא | read | verbs | 
+צָ-חַק | laughed | verbs | 
+נָ-פַל | fell | verbs | 
+שָׁ-מַר | guarded | verbs | 
+גָּ-דַל | grew | verbs | 
+יָ-שַׁן | slept | verbs | 
+קָ-פַץ | jumped | verbs | 
+שָׂ-חָה | swam | verbs | 
+מָ-צָא | found | verbs | 
+נָ-תַן | gave | verbs | 
+רָ-אָה | saw | verbs | 
+בָּ-נָה | built | verbs | 
+צָ-בַע | painted | verbs | 
+שָׁ-טַף | washed | verbs | 
+
+# ---------- שווא ----------
+יַלְ-דָּה | girl | people | *
+מַלְ-כָּה | queen | people | *
+כַּלְ-בָּה | female dog | animals | 
+אַרְ-נָב | rabbit | animals | *
+סַבְ-תָּא | grandma | people | *
+דְּ-בַשׁ | honey | food | *
+פַּרְ-פַּר | butterfly | animals | *
+עַכְ-בָּר | mouse | animals | *
+אַרְ-גָּז | wooden crate | things | *
+סַנְ-דָּל | sandal | things | *
+פַּנְ-דָּה | panda | animals | *
+אַמְ-בַּטְ-יָה | bathtub | home | * g
+קְ-עָ-רָה | bowl | home | *
+מְ-עָ-רָה | cave | nature | *
+לְ-בָ-נָה | moon | nature | *
+בְּ-רָ-כָה | blessing | words | 
+מַלְ-אָךְ | angel | people | *
+מַרְ-אָה | mirror | home | *
+מַשְׁ-קָה | drink | food | *
+דְּ-לַ-עַת | pumpkin | food | *
+סַפְ-סָל | bench | places | *
+חַמְ-סָה | hamsa | things | *
+נְ-מָ-לָה | ant | animals | *
+כָּתְ-בָה | she wrote | verbs | 
+רָקְ-דָה | she danced | verbs | 
+אָכְ-לָה | she ate | verbs | 
+צָחְ-קָה | she laughed | verbs | 
+נָפְ-לָה | she fell | verbs | 
+שָׁמְ-רָה | she guarded | verbs | 
+קָפְ-צָה | she jumped | verbs | 
+שָׂחְ-תָה | she swam | verbs | 
+כְּ-תַב | handwriting | words | 
+שְׁ-מַע | listen | verbs | 
+
+# ---------- חיריק ----------
+פִּיל | elephant | animals | *
+גִּיר | chalk | things | *
+שִׁיר | song | words | 
+כִּיס | pocket | things | 
+עִיר | city | places | *
+סִיר | cooking pot | home | *
+קִיר | wall | home | 
+תִּיק | school bag | things | *
+אִ-מָּא | mom | people | *
+מִ-טָּה | bed | home | *
+כִּ-תָּה | classroom | places | *
+גִּבְ-עָה | hill | nature | *
+בַּ-יִת | house | home | *
+זַ-יִת | olive | food | *
+מַ-יִם | water | nature | *
+שָׁ-מַ-יִם | sky | nature | *
+עַ-יִן | eye | body | *
+לַיְ-לָה | night | nature | *
+מִכְ-תָּב | letter envelope | things | *
+מִגְ-דָּל | tower | places | *
+מִשְׁ-קָ-פַ-יִם | glasses | things | *
+מִסְ-פָּ-רַ-יִם | scissors | things | *
+סַ-כִּין | knife | home | *
+שִׁ-נַּ-יִם | teeth | body | * g
+אִי | island | nature | *
+כַּרְ-טִיס | ticket | things | *
+תַּרְ-מִיל | backpack | things | *
+פַּ-טִּישׁ | hammer | things | *
+שָׁ-טִי-חַ | carpet | home | *
+נְ-סִי-כָה | princess | people | *
+גְּ-לִי-דָה | ice cream | food | *
+תִּי-רָס | corn | food | *
+כִּי-פָּה | kippah | things | *
+חִי-דָה | riddle | words | 
+שִׂמְ-חָה | joy | words | 
+רִ-בָּה | jam | food | *
+פִּי-תָה | pita bread | food | *
+פִּי-צָה | pizza | food | *
+אִישׁ | man | people | 
+אִ-שָּׁה | woman | people | 
+גִּי-טָ-רָה | guitar | toys | *
+שִׁמְ-שִׁיָּה | beach umbrella | things | *
+גְּ-בִי-נָה | cheese | food | *
+מְ-עִיל | coat | things | *
+הִיא | she | words | 
+מִי | who | words | 
+קִי-וִי | kiwi | food | *
+מִסְ-פָּר | number | words | 
+
+# ---------- חולם ----------
+דֹּב | bear | animals | *
+אוֹר | light | nature | 
+חוֹל | sand | nature | *
+כּוֹ-כָב | star | nature | *
+שָׁ-לוֹם | hello | words | 
+יוֹם | day | words | 
+טוֹב | good | adjectives | 
+גָּ-דוֹל | big | adjectives | 
+חַ-לּוֹן | window | home | *
+שָׁ-עוֹן | clock | home | *
+אָ-רוֹן | closet | home | *
+בַּ-לּוֹן | balloon | toys | *
+מָ-טוֹס | airplane | transport | *
+צִ-פּוֹר | bird | animals | *
+תַּרְ-נְ-גוֹל | rooster | animals | *
+קִ-פּוֹד | hedgehog | animals | *
+אַרְ-מוֹן | palace | places | *
+לִי-מוֹן | lemon | food | *
+עִ-תּוֹן | newspaper | things | *
+שׁוֹ-קוֹ-לָד | chocolate | food | *
+דְּ-בוֹ-רָה | bee | animals | *
+כֹּ-חַ | strength | words | 
+רֹאשׁ | head | body | 
+כּוֹס | cup | home | *
+סַ-בּוֹן | soap | home | *
+תּוֹף | drum | toys | *
+חוֹף | beach | places | *
+דּוֹד | uncle | people | 
+רִ-מּוֹן | pomegranate | food | *
+מְ-נוֹ-רָה | lamp | home | *
+מְ-כוֹ-נִית | car | transport | *
+אוֹ-נִיָּה | ship | transport | *
+כּוֹ-בַע | hat | things | *
+יוֹ-נָה | dove | animals | * g
+נוֹ-צָה | feather | things | *
+בֹּר | pit | nature | 
+לֹא | no | words | 
+כֹּל | all | words | 
+שׁוֹר | ox | animals | *
+מוֹ-רָה | teacher | people | 
+אוֹ-פַ-נַּ-יִם | bicycle | transport | *
+מַ-סּוֹק | helicopter | transport | *
+שָׁ-לוֹשׁ | three | words | 
+צָ-הֹב | yellow | adjectives | 
+כָּ-חֹל | blue | adjectives | 
+יָ-רֹק | green | adjectives | 
+כָּ-תֹם | orange colour | adjectives | 
+וָ-רֹד | pink | adjectives | 
+סָ-גֹל | purple | adjectives | 
+חוֹ-תָם | stamp | things | 
+
+# ---------- שורוק וקובוץ ----------
+סוּס | horse | animals | *
+תּוּת | strawberry | food | *
+דֻּ-בִּי | teddy bear | toys | *
+כֻּ-לָּם | everyone | words | 
+כַּ-דּוּר | ball | toys | *
+תַּ-פּוּ-חַ | apple | food | *
+תַּ-פּוּז | orange | food | *
+שַׁבְ-לוּל | snail | animals | *
+חָ-תוּל | cat | animals | *
+בַּקְ-בּוּק | bottle | home | *
+קוֹף | monkey | animals | *
+שֻׁלְ-חָן | table | home | *
+סֻ-כָּר | sugar | food | * g
+לוּ-חַ | board | things | 
+רוּ-חַ | wind | nature | 
+גּוּר | puppy | animals | *
+קֻפְ-סָה | box | things | *
+סֻ-לָּם | ladder | things | *
+תֻּ-כִּי | parrot | animals | *
+שׁוּ-עָל | fox | animals | *
+עוּ-גָה | cake | food | *
+קֻמְ-קוּם | kettle | home | *
+סֻ-כָּה | sukkah | places | *
+בֻּ-בָּה | doll | toys | *
+שׁוּם | garlic | food | * g
+שׁוּק | market | places | 
+סוּף | end | words | 
+גּוּף | body | body | 
+יַנְ-שׁוּף | owl | animals | *
+דּוּ-כִי-פַת | hoopoe | animals | *
+חוּם | brown | adjectives | 
+קוּ-מִי | get up | verbs | 
+רוּ-צִי | run | verbs | 
+בּוּל | postage stamp | things | 
+כְּ-רוּב | cabbage | food | *
+חֻלְ-צָה | shirt | things | *
+בּוּ-עָה | bubble | things | 
+מַ-פּוּ-חִית | harmonica | toys | ?
+צוּ-רָה | shape | words | 
+אוּ-לָם | hall | places | 
+חֻ-מוּס | hummus | food | *
+
+# ---------- סגול וצירה ----------
+סֵ-פֶר | book | things | *
+לֶ-חֶם | bread | food | *
+פֶּ-רַח | flower | nature | *
+עֵץ | tree | nature | *
+כֶּ-לֶב | dog | animals | *
+יֶ-לֶד | boy | people | *
+מֶ-לֶךְ | king | people | *
+שֶׁ-מֶשׁ | sun | nature | *
+שֶׁ-לֶג | snow | nature | * g
+גֶּ-זֶר | carrot | food | *
+בֵּי-צָה | egg | food | * g
+אֹ-הֶל | tent | places | *
+אֹ-זֶן | ear | body | *
+דֶּ-לֶת | door | home | *
+רַ-כֶּ-בֶת | train | transport | *
+מַ-גֶּ-בֶת | towel | home | *
+מַחְ-בֶּ-רֶת | notebook | things | *
+כִּ-סֵּא | chair | home | *
+מַפְ-תֵּ-חַ | key | things | *
+צְ-פַרְ-דֵּ-עַ | frog | animals | *
+נֵר | candle | home | *
+שֵׁן | tooth | body | * g
+אֵשׁ | fire | nature | *
+בֵּן | son | people | 
+כֶּ-תֶר | crown | things | *
+שׁוֹ-טֵר | police officer | people | *
+רוֹ-פֵא | doctor | people | *
+יָ-רֵ-חַ | crescent moon | nature | *
+מַחְ-שֵׁב | computer | things | *
+שֵׂ-עָר | hair | body | 
+עֵ-נָב | grapes | food | *
+אֶ-בֶן | stone | nature | *
+כֶּ-סֶף | money | things | *
+חֶ-דֶר | room | home | 
+גֶּ-שֶׁם | rain | nature | *
+קֶ-שֶׁת | rainbow | nature | *
+זֶבְּ-רָה | zebra | animals | *
+פֵּ-רוֹת | fruits | food | *
+בֶּ-טֶן | belly | body | 
+תֵּה | tea | food | *
+שֵׁם | name | words | 
+יֵשׁ | there is | words | 
+אֵין | there is not | words | 
+אַרְ-יֵה | lion | animals | *
+אֲ-בַ-טִּי-חַ | watermelon | food | *
+חֲ-מוֹר | donkey | animals | *
+אֲ-נִי | I | words | 
+הֵם | they | words | 
+נָ-מֵר | tiger | animals | *
+מַסְ-מֵר | nail | things | ?
+שָׂ-מֵ-חַ | happy | adjectives | 
+עָ-צֵב | sad | adjectives | 
+יָ-פֶה | beautiful | adjectives | 
+אוֹ-כֵל | eats | verbs | 
+שׁוֹ-תֶה | drinks | verbs | 
+יָ-שֵׁן | sleeps | verbs | 
+רוֹ-כֵב | rides | verbs | 
+קוֹ-רֵא | reads | verbs | 
+קוֹ-פֵץ | jumps | verbs | 
+מְ-שַׂ-חֵק | plays | verbs | 
+רוֹ-קֵד | dances | verbs | 
+שׁוֹ-חֶה | swims | verbs | 
+בּוֹ-נֶה | builds | verbs | 
+מְ-צַ-יֵּר | draws | verbs | 
+אֶ-רֶץ | land | words | 
+חֶ-בֶל | rope | things | *
+גֶּ-שֶׁר | bridge | places | *
+יֶ-רֶק | vegetables | food | *
+עֶ-רֶב | evening | words | 
+בֹּ-קֶר | morning | words | 
+מֶ-לַח | salt | food | 
+פֵּ-אָה | wig | things | 
+סֵ-לֶק | beet | food | 
+דֶּ-שֶׁא | lawn | nature | 
+כֶּ-בֶשׂ | sheep | animals | *
+
+# ---------- מילים מתקדמות (תחנות 8–10) ----------
+הִי-פּוֹ-פּוֹ-טָם | hippopotamus | animals | *
+תַּ-נִּין | crocodile | animals | *
+דּוֹלְ-פִין | dolphin | animals | *
+סְ-פִי-נָה | sailing boat | transport | *
+קַרְ-נַף | rhinoceros | animals | *
+עַ-כָּ-בִישׁ | spider | animals | *
+מְ-טַרְ-יָה | umbrella | things | *
+פַּרְ-גִּית | chick | animals | *
+טֶ-לֶ-פוֹן | telephone | things | *
+אוֹ-טוֹ-בּוּס | bus | transport | *
+מַ-שָּׂ-אִית | truck | transport | *
+גַּן חַ-יּוֹת | zoo | places | 
+עִ-פָּ-רוֹן | pencil | things | *
+מִטְ-בָּח | kitchen | home | 
+מִגְ-לָ-שָׁה | slide | toys | *
+נַדְ-נֵ-דָה | swing | toys | *
+אַרְ-גַּז חוֹל | sandbox | places | 
+מַגְ-רֵ-פָה | rake | things | 
+מִכְ-נָ-סַ-יִם | trousers | things | *
+שִׂמְ-לָה | dress | things | *
+גַּרְ-בַּ-יִם | socks | things | *
+כְּ-פָ-פוֹת | gloves | things | *
+מַ-גָּ-פַ-יִם | boots | things | *
+מִשְׁ-חַת שִׁ-נַּ-יִם | toothpaste | home | 
+מִבְ-רֶ-שֶׁת | toothbrush | home | *
+מַסְ-רֵק | comb | home | *
+יַ-הֲ-לוֹם | diamond | things | *
+כּוֹ-כַב יָם | starfish | animals | *
+סַרְ-טָן | crab | animals | *
+מְ-דוּ-זָה | jellyfish | animals | *
+לִוְ-יָ-תָן | whale | animals | *
+תְּ-מָ-נוּן | octopus | animals | *
+צֶ-דֶף | seashell | nature | *
+גַּלְ-גַּל | wheel | things | *
+עֲ-פִי-פוֹן | kite | toys | *
+מַגְ-נֵט | magnet | things | *
+פַּ-עֲ-מוֹן | bell | things | *
+חֲ-נֻ-כִּיָּה | hanukkah menorah | things | *
+סְ-בִי-בוֹן | dreidel | toys | *
+שׁוֹ-פָר | shofar | things | *
+מְ-גִ-לָּה | scroll | things | 
+תַּחְ-פֹּ-שֶׂת | costume | things | 
+מַ-צָּה | matzah | food | *
+דֶּ-גֶל | flag | things | *
