@@ -30,20 +30,24 @@ let manifest: Record<string, number> | null = null;
 // Optional packed audio (tools/pack_audio.py): many clips concatenated into a few files, for hosts
 // that limit the number of files. index: clip key -> [pack, byte offset, byte length].
 let packIndex: Record<string, [number, number, number]> | null = null;
+let packVersion = ''; // packs.json `_v`: busts caches when the narration changes
 const packs = new Map<number, Promise<ArrayBuffer | null>>();
 function packData(n: number) {
   let pr = packs.get(n);
   if (!pr) {
-    pr = fetch(`${BASE}audio/packs/p${n}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+    pr = fetch(`${BASE}audio/packs/p${n}.mp3${packVersion ? `?v=${packVersion}` : ''}`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
     packs.set(n, pr);
   }
   return pr;
 }
 export async function loadManifest() {
   try {
-    const pi = await fetch(BASE + 'audio/pack-index.json');
+    const pi = await fetch(BASE + 'audio/packs.json');
     if (pi.ok) {
-      packIndex = await pi.json();
+      const raw = await pi.json();
+      packVersion = typeof raw._v === 'string' ? raw._v : '';
+      delete raw._v;
+      packIndex = raw;
       manifest = Object.fromEntries(Object.keys(packIndex!).map((k) => [k, 1]));
       const count = Math.max(...Object.values(packIndex!).map((v) => v[0])) + 1;
       for (let n = 0; n < count; n++) packData(n); // warm all packs in the background

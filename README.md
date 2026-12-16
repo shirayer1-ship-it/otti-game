@@ -155,7 +155,8 @@ otti/
 - **רשימת ההקלטות המלאה:** כל הטקסטים ושמות הקבצים נמצאים ב-`docs/narration-script.md`.
 - **החלפה בהקלטה אנושית:** מקליטים את הטקסט ושומרים בשם הקובץ המתאים.
 - **יצירה מחדש:** `npm run narration:gen` יוצר רק את הקטעים החסרים, וכך גם טקסטים חדשים שנוספו למאגר.
-- **ההגדרה הנוכחית:** קול סינתטי של xAI ‏(TTS).
+- **ההגדרה הנוכחית:** הקול העברי החינמי של מיקרוסופט (`he-IL-AvriNeural`, בגובה מוגבה), דרך `edge-tts`, בלי מפתח API. יצירה מחדש של כל הקטעים: `pip install edge-tts` ואז `python3 tools/gen_narration_edge.py` (או `--missing` רק לחסרים). השם "אותי" נשלח לקול ככתיב לטיני `Oti` כדי שייאמר במלעיל.
+- **הקול הקודם (xAI)** נשאר בהיסטוריית ה-git, וגם `tools/gen_narration.py` שיצר אותו.
 - **אימות:** `python3 tools/gen_narration.py --verify` מתמלל את הקטעים בחזרה לטקסט ומדווח על אי-התאמות.
 
 **שרשרת ספקי הקול** (`src/audio/narrator.ts`, ניתנת להחלפה בהגדרות ההורים):
@@ -190,5 +191,6 @@ otti/
 ```bash
 npm run build
 python3 tools/pack_audio.py dist 8
+rm -f docs/audio/pack-index.json   # שם ישן, הוחלף ב-packs.json
 cp -r dist/. docs/
 ```

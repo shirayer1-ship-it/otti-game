@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Regenerate ALL narration clips with Microsoft's free Hebrew neural voice (edge-tts, no API key).
+
+  pip install edge-tts
+  node tools/dump_content.mjs
+  python3 tools/gen_narration_edge.py           # overwrites public/audio/v/*.mp3 + manifest.json
+
+Voice: he-IL-AvriNeural, pitch raised (VOICE / PITCH / RATE env vars).
+The name "אותי" is sent to the voice as "Oti" so it is said OH-ti (stress on the first syllable);
+the word "אותי" meaning "me" is left alone. Clip keys still come from the original text.
+Behind a proxy: set HTTPS_PROXY (passed to edge-tts) and SSL_CERT_FILE if needed.
+"""
+import asyncio, json, os, re, subprocess, sys, tempfile
+import edge_tts
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gen_narration import key, norm, ROOT, OUT  # noqa: E402
+
+VOICE = os.environ.get("VOICE", "he-IL-AvriNeural")
+PITCH = os.environ.get("PITCH", "+35Hz")
+RATE = os.environ.get("RATE", "+0%")
+PROXY = os.environ.get("HTTPS_PROXY") or None
+JOBS = int(os.environ.get("JOBS", "6"))
+
+NOT_NAME = {"זזזז... אני קצת עייף. לחצו עליי כדי להעיר אותי!"}  # here אותי means "me"
+NAME = re.compile(r"(?<![ְ-ת])([ולשה][ְ-ׇ]*)?(אוֹ?תִ?י)(?![ְ-ת])")
+
+
+def speech_text(t):
+    t = norm(t)
+    if t in NOT_NAME:
+        return t
+    return NAME.sub(lambda m: (m.group(1) + "-" if m.group(1) else "") + "Oti", t)
+
+
+AF = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,"
+      "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
+      "loudnorm=I=-16:TP=-1.5:LRA=11")
+
+
+async def tts(text, dst, sem):
+    async with sem:
+        for attempt in range(5):
+            raw = tempfile.mktemp(suffix=".mp3")
+            try:
+                await edge_tts.Communicate(speech_text(text), VOICE, pitch=PITCH, rate=RATE, proxy=PROXY).save(raw)
+                if os.path.getsize(raw) > 500:
+                    p = await asyncio.create_subprocess_exec("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", AF,
+                                                             "-ac", "1", "-ar", "24000", "-b:a", "64k", dst)
+                    await p.wait()
+                    if p.returncode == 0:
+                        return True
+            except Exception as e:  # network hiccup / throttling
+                print("  !", type(e).__name__, text[:30], flush=True)
+                await asyncio.sleep(2 + attempt * 3)
+            finally:
+                if os.path.exists(raw):
+                    os.unlink(raw)
+        return False
+
+
+async def main():
+    items = json.load(open(os.path.join(ROOT, "tools", ".content.json")))["narration"]
+    os.makedirs(OUT, exist_ok=True)
+    only_missing = "--missing" in sys.argv
+    todo = [it for it in items if not (only_missing and os.path.exists(os.path.join(OUT, key(it["text"]) + ".mp3")))]
+    print(f"{len(items)} clips, generating {len(todo)}", flush=True)
+    sem = asyncio.Semaphore(JOBS)
+    done = 0
+    failed = []
+
+    async def one(it):
+        nonlocal done
+        ok = await tts(it["text"], os.path.join(OUT, key(it["text"]) + ".mp3"), sem)
+        done += 1
+        if not ok:
+            failed.append(it["text"])
+        if done % 100 == 0:
+            print(f"[{done}/{len(todo)}]", flush=True)
+
+    await asyncio.gather(*(one(it) for it in todo))
+    keys = {key(it["text"]) for it in items}
+    for f in os.listdir(OUT):  # drop clips whose text no longer exists
+        if f.endswith(".mp3") and f[:-4] not in keys:
+            os.unlink(os.path.join(OUT, f))
+    manifest = {key(it["text"]): 1 for it in items if os.path.exists(os.path.join(OUT, key(it["text"]) + ".mp3"))}
+    json.dump(manifest, open(os.path.join(ROOT, "public", "audio", "manifest.json"), "w"))
+    print("manifest:", len(manifest), "clips; failed:", len(failed))
+    for t in failed:
+        print("  FAILED", t)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
