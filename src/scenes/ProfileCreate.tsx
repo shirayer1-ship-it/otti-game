@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { go } from '../game/nav';
-import { createProfile, getState } from '../progress/store';
+import { createProfile, getState, unlockUpTo } from '../progress/store';
 import { Ambient } from '../animations/Ambient';
 import { Otti, OttiMood } from '../characters/Otti';
 import { AVATARS, avatarImg, COLORS, Img, RoundButton, Icon, SpeechBubble } from '../components/ui';
@@ -12,7 +12,21 @@ import { sfx } from '../audio/sfx';
 import { fx } from '../animations/fx';
 import { requestMusic } from '../audio/music';
 
-type Step = 'intro' | 'name' | 'gender' | 'avatar' | 'color' | 'ready';
+type Step = 'intro' | 'name' | 'gender' | 'avatar' | 'color' | 'level' | 'ready';
+
+/** "Where should the journey start?" (asked to the parent) -> station to start from. Earlier stations open too. */
+const LEVELS: [string, number][] = [
+  ['מההתחלה: האותיות', 1],
+  ['קָמַץ ופַּתַח', 2],
+  ['שְׁוָא', 3],
+  ['חִירִיק', 4],
+  ['חוֹלָם', 5],
+  ['שׁוּרוּק וקֻבּוּץ', 6],
+  ['סֶגּוֹל וצֵירֵה', 7],
+  ['מילים ראשונות', 8],
+  ['משפטים', 9],
+  ['סיפורים', 10],
+];
 
 export function ProfileCreate() {
   const [step, setStep] = useState<Step>('intro');
@@ -21,8 +35,10 @@ export function ProfileCreate() {
   const [avatar, setAvatar] = useState(AVATARS[0]);
   const [color, setColor] = useState(COLORS[0]);
   const [mood, setMood] = useState<OttiMood>('jump');
+  const [level, setLevel] = useState(1);
   const inputRef = useRef<HTMLInputElement>(null);
   const hasProfiles = getState().profiles.length > 0;
+  const skipped = useRef(false); // "skip" must also stop the intro sequence, or it later jumps back to the name step
 
   useEffect(() => {
     requestMusic('intro');
@@ -30,8 +46,8 @@ export function ProfileCreate() {
     (async () => {
       await new Promise((r) => setTimeout(r, 900));
       setMood('wave');
-      for (const l of PHRASES.introFirst.slice(0, 3)) { if (cancelled) return; await narrator.say(pickLine(l, 'm')); }
-      if (cancelled) return;
+      for (const l of PHRASES.introFirst.slice(0, 3)) { if (cancelled || skipped.current) return; await narrator.say(pickLine(l, 'm')); }
+      if (cancelled || skipped.current) return;
       setStep('name'); setMood('happy');
       narrator.say(pickLine(PHRASES.introFirst[3], 'm'));
     })();
@@ -42,10 +58,11 @@ export function ProfileCreate() {
     if (step === 'gender') narrator.say(PHRASES.askGender);
     if (step === 'avatar') narrator.say(pickLine(PHRASES.askAvatar, gender));
     if (step === 'color') narrator.say(pickLine(PHRASES.askColor, gender));
+    if (step === 'level') narrator.say(PHRASES.askLevel);
     if (step === 'ready') { setMood('excited'); fx.confettiRain(2); sfx('bigSuccess'); const t = pickLine(PHRASES.readyToGo, gender); narrator.say(audioText(t), { caption: fillName(t, name) }); }
   }, [step]);
 
-  const finish = () => { sfx('magic'); createProfile(name.trim() || 'חבר', gender, avatar, color); go('map', { from: { x: 800, y: 450 } }); };
+  const finish = () => { sfx('magic'); const p = createProfile(name.trim() || 'חבר', gender, avatar, color); if (level > 1) unlockUpTo(p.id, level); go('map', { from: { x: 800, y: 450 } }); };
   const next = (s: Step) => { sfx('pop'); setMood('jump'); setTimeout(() => setMood('happy'), 900); setStep(s); };
 
   return (
@@ -55,7 +72,7 @@ export function ProfileCreate() {
       <motion.div initial={{ y: 600, rotate: -30 }} animate={{ y: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 70, damping: 10 }} style={{ position: 'absolute', left: 90, top: 330 }}>
         <Otti size={380} mood={mood} />
       </motion.div>
-      <SpeechBubble x={360} y={340} maxWidth={700} fontSize={34} />
+      <SpeechBubble x={360} y={340} maxWidth={step === 'level' ? 380 : 700} fontSize={34} />
 
       <AnimatePresence mode="wait">
         <motion.div key={step} initial={{ x: 300, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -300, opacity: 0 }} transition={{ type: 'spring', stiffness: 160, damping: 20 }}
@@ -102,8 +119,22 @@ export function ProfileCreate() {
               <div style={{ fontSize: 40, fontWeight: 700, color: '#5b1fb0', marginBottom: 24 }}>הצבע האהוב שלי</div>
               <div style={{ display: 'flex', gap: 22, justifyContent: 'center' }}>
                 {COLORS.map((c) => (
-                  <motion.button key={c} whileHover={{ scale: 1.15, y: -8 }} whileTap={{ scale: 0.9 }} onClick={() => { setColor(c); fx.burst(1200, 450, 'confetti', 20, [c, '#fff']); next('ready'); }} aria-label={c}
+                  <motion.button key={c} whileHover={{ scale: 1.15, y: -8 }} whileTap={{ scale: 0.9 }} onClick={() => { setColor(c); fx.burst(1200, 450, 'confetti', 20, [c, '#fff']); next('level'); }} aria-label={c}
                     style={{ width: 96, height: 96, borderRadius: '50%', border: '6px solid #fff', background: `radial-gradient(circle at 35% 30%, #fff 0 8%, ${c} 40%)`, boxShadow: `0 8px 0 rgba(0,0,0,.2)` }} />
+                ))}
+              </div>
+            </div>
+          )}
+          {step === 'level' && (
+            <div className="glass" style={{ padding: '26px 30px', textAlign: 'center', marginTop: -170 }}>
+              <div style={{ fontSize: 36, fontWeight: 700, color: '#5b1fb0' }}>מאיפה להתחיל את המסע?</div>
+              <div style={{ fontSize: 21, color: '#7a6a99', margin: '4px 0 16px' }}>שאלה להורים. התחנה שתבחרו וכל התחנות שלפניה ייפתחו, כדי שאפשר יהיה לחזור ולתרגל.</div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, direction: 'rtl' }}>
+                {LEVELS.map(([label, n]) => (
+                  <motion.button key={n} className="nq" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.95 }} onClick={() => { setLevel(n); next('ready'); }}
+                    style={{ fontFamily: 'inherit', fontSize: 25, fontWeight: 700, color: '#3a2363', background: n === 1 ? '#fff7d6' : '#fff', borderRadius: 22, border: '4px solid ' + (n === 1 ? '#ffd23f' : '#c9a8ff'), padding: '10px 12px', boxShadow: '0 5px 0 rgba(91,31,176,.2)' }}>
+                    {label}
+                  </motion.button>
                 ))}
               </div>
             </div>
@@ -120,7 +151,7 @@ export function ProfileCreate() {
         </motion.div>
       </AnimatePresence>
       {step === 'intro' && (
-        <button className="btn3d white" style={{ position: 'absolute', right: 40, bottom: 40, fontSize: 26 }} onClick={() => { narrator.stop(); setStep('name'); }}>דלג</button>
+        <button className="btn3d white" style={{ position: 'absolute', right: 40, bottom: 40, fontSize: 26 }} onClick={() => { skipped.current = true; narrator.stop(); setStep('name'); setMood('happy'); narrator.say(pickLine(PHRASES.introFirst[3], 'm')); }}>דלג</button>
       )}
       {hasProfiles && (
         <div style={{ position: 'absolute', right: 30, top: 30 }}><RoundButton icon={Icon.back} label="חזרה" onClick={() => go('profiles')} small /></div>

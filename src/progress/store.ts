@@ -141,6 +141,14 @@ export function createProfile(name: string, gender: Gender, avatar: string, colo
   return p;
 }
 
+/** Open stations 1..upTo for a profile (a child who can already read starts further on; earlier stations stay open for practice). */
+export function unlockUpTo(id: string, upTo: number) {
+  setState((d) => {
+    const p = d.profiles.find((x) => x.id === id);
+    if (p) for (let n = 1; n <= Math.min(10, upTo); n++) p.stations[n].unlocked = true;
+  });
+}
+
 export function selectProfile(id: string | undefined) {
   setState((d) => {
     d.activeId = id;

@@ -43,7 +43,8 @@ export function MapScene() {
   const busy = useRef(false);
 
   const current = useMemo(() => {
-    const firstOpen = STATIONS.find((s) => profile.stations[s.n].unlocked && !profile.stations[s.n].completed);
+    // the furthest open station (a parent may have opened several at once when creating the profile)
+    const firstOpen = [...STATIONS].reverse().find((s) => profile.stations[s.n].unlocked && !profile.stations[s.n].completed);
     return firstOpen?.n ?? 10;
   }, [profile]);
   const [avatarAt, setAvatarAt] = useState<number>(profile.lastLocation?.station ?? current);
