@@ -21,7 +21,7 @@ export function duck(on: boolean) {
   if (!ctx) return;
   const t = ctx.currentTime;
   duckGain.gain.cancelScheduledValues(t);
-  duckGain.gain.setTargetAtTime(on ? 0.25 : 1, t, on ? 0.08 : 0.4);
+  duckGain.gain.setTargetAtTime(on ? 0.12 : 1, t, on ? 0.08 : 0.4);
 }
 
 /** Unlock audio on the first interaction (mobile browsers). */

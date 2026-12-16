@@ -16,7 +16,7 @@ import { ArcadeScene } from './scenes/ArcadeScene';
 import { ParentsArea } from './parents/ParentsArea';
 import { CertificateScene } from './scenes/CertificateScene';
 import { stationByN } from './stations/stations';
-import { speakLine } from './components/ui';
+import { MusicToggle, speakLine } from './components/ui';
 import { PHRASES } from './content/phrases';
 
 export function App() {
@@ -64,6 +64,7 @@ export function App() {
           {!profile && ['map', 'station', 'house', 'arcade', 'certificate'].includes(nav.screen) && <ProfileSelect />}
         </motion.div>
       </AnimatePresence>
+      {!['splash', 'parents', 'certificate'].includes(nav.screen) && <MusicToggle />}
       <FxCanvas />
     </Stage>
   );

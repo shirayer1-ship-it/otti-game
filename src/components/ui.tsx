@@ -4,7 +4,8 @@ import { narrator } from '../audio/narrator';
 import { sfx } from '../audio/sfx';
 import { starTarget } from '../animations/fx';
 import { elementCenter } from '../game/Stage';
-import { Profile, useProfile, getState } from '../progress/store';
+import { Profile, useProfile, getState, useSave, updateSettings } from '../progress/store';
+import { refreshMusic } from '../audio/music';
 import { fillName, Line, pickLine, audioText } from '../content/phrases';
 import { pick } from '../utils/rng';
 
@@ -24,6 +25,8 @@ export const Icon = {
   star: <svg viewBox="0 0 24 24"><defs><radialGradient id="stg" cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#fff7b0" /><stop offset=".55" stopColor="#ffd23f" /><stop offset="1" stopColor="#ff9f1c" /></radialGradient></defs><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="url(#stg)" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" /></svg>,
   house: <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 3 10v11h6v-6h6v6h6V10z" /></svg>,
   game: <svg viewBox="0 0 24 24" fill="#fff"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.8 2a2.3 2.3 0 0 1-3.8.6L15 15.5H9l-2 2.1a2.3 2.3 0 0 1-3.8-.6l-.8-2A5 5 0 0 1 7 8z" /><path d="M7 10.5v4M5 12.5h4" stroke="#7b3fe4" strokeWidth="1.8" /><circle cx="16" cy="11.5" r="1.2" fill="#7b3fe4" /><circle cx="18" cy="13.5" r="1.2" fill="#7b3fe4" /></svg>,
+  music: <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 17.5V6.5l10-2.5v11" stroke="#fff" strokeWidth="2.2" fill="none" strokeLinejoin="round" /><ellipse cx="6.8" cy="17.6" rx="2.8" ry="2.2" /><ellipse cx="16.8" cy="15.1" rx="2.8" ry="2.2" /></svg>,
+  musicOff: <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 17.5V6.5l10-2.5v11" stroke="#fff" strokeWidth="2.2" fill="none" strokeLinejoin="round" opacity=".55" /><ellipse cx="6.8" cy="17.6" rx="2.8" ry="2.2" opacity=".55" /><ellipse cx="16.8" cy="15.1" rx="2.8" ry="2.2" opacity=".55" /><path d="M3.5 3.5l17 17" stroke="#ff4d6d" strokeWidth="3" strokeLinecap="round" /></svg>,
   print: <svg viewBox="0 0 24 24" fill="#fff"><path d="M7 3h10v5H7zM5 9h14a2 2 0 0 1 2 2v6h-4v4H7v-4H3v-6a2 2 0 0 1 2-2zm4 7v3h6v-3z" /></svg>,
 };
 
@@ -131,4 +134,14 @@ export function PauseOverlay({ onResume, onHome }: { onResume: () => void; onHom
 
 export function Img({ src, style, className, alt = '' }: { src: string; style?: React.CSSProperties; className?: string; alt?: string }) {
   return <img src={src} alt={alt} draggable={false} className={className} style={{ pointerEvents: 'none', ...style }} />;
+}
+
+/** Always-visible switch for the background music only (Otti's voice and sound effects stay on). */
+export function MusicToggle() {
+  const on = useSave((d) => d.settings.music);
+  return (
+    <RoundButton icon={on ? Icon.music : Icon.musicOff} small color={on ? 'teal' : ''} label={on ? 'השתקת המוזיקה' : 'הפעלת המוזיקה'}
+      style={{ position: 'absolute', left: 30, top: 112, zIndex: 90, width: 58, height: 58, opacity: 0.9 }}
+      onClick={() => { updateSettings((x) => { x.music = !x.music; }); refreshMusic(); }} />
+  );
 }

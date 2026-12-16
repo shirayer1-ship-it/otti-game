@@ -1,6 +1,8 @@
 /**
  * Procedural background music: a tiny step sequencer with a mood per world.
  * Soft, low-volume and looping; automatically ducked while Otti speaks.
+ * Calm "music box" arrangement: every lead is a soft bell (sine/triangle, no square waves), no drums
+ * except a light shaker, 15% slower, quieter, so it stays in the background behind Otti's voice.
  */
 import { audio } from './engine';
 import { getState } from '../progress/store';
@@ -59,9 +61,14 @@ function kick(dest: AudioNode, t: number) {
   o.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.2);
 }
 
+const CALM = 0.85; // tempo factor
+function calm(d: MoodDef): MoodDef {
+  return { ...d, bpm: Math.round(d.bpm * CALM), lead: d.lead === 'square' || d.lead === 'sawtooth' ? 'triangle' : d.lead, drums: d.drums === 'none' ? 'none' : 'shaker' };
+}
+
 function schedule() {
   if (current === 'none' || !moodGain) return;
-  const def = MOODS[current];
+  const def = calm(MOODS[current]);
   const { ctx } = audio();
   const sixteenth = 60 / def.bpm / 4;
   while (nextTime < ctx.currentTime + 0.25) {
@@ -71,13 +78,13 @@ function schedule() {
     const t = nextTime + (s % 2 === 1 ? (def.swing ?? 0) * sixteenth : 0);
     const deg = (i: number) => { const sc = def.scale; const n = chordRoot + i; return def.root + sc[((n % sc.length) + sc.length) % sc.length] + 12 * Math.floor(n / sc.length); };
     const p = def.pattern[s];
-    if (p >= 0) note(moodGain, mtof(deg(p) + 12), t, sixteenth * 2.2, def.lead, def.lead === 'square' ? 0.035 : 0.09);
-    if (def.bass && s % 8 === 0) note(moodGain, mtof(deg(0) - 24), t, sixteenth * 6, 'triangle', 0.16);
-    if (def.bass && s % 8 === 6) note(moodGain, mtof(deg(4) - 24), t, sixteenth * 2, 'triangle', 0.1);
+    if (p >= 0) note(moodGain, mtof(deg(p) + 12), t, sixteenth * 2.2, def.lead, 0.06);
+    if (def.bass && s % 8 === 0) note(moodGain, mtof(deg(0) - 24), t, sixteenth * 6, 'sine', 0.11);
+    if (def.bass && s % 8 === 6) note(moodGain, mtof(deg(4) - 24), t, sixteenth * 2, 'sine', 0.06);
     if (def.pad && s === 0) [0, 2, 4].forEach((i) => note(moodGain!, mtof(deg(i)), t, sixteenth * 15, 'sine', 0.035));
     if (def.drums === 'beat') { if (s % 4 === 0) kick(moodGain, t); if (s % 2 === 1) hat(moodGain, t, 0.05); }
     if (def.drums === 'soft' && s % 8 === 0) kick(moodGain, t);
-    if ((def.drums === 'soft' || def.drums === 'shaker') && s % 2 === 1) hat(moodGain, t, def.drums === 'shaker' ? 0.06 : 0.03, def.drums === 'shaker' ? 0.07 : 0.03);
+    if ((def.drums === 'soft' || def.drums === 'shaker') && s % 2 === 1) hat(moodGain, t, 0.025, 0.06);
     nextTime += sixteenth; step++;
   }
 }
@@ -91,7 +98,7 @@ export function playMusic(mood: Mood) {
   if (mood === 'none') return;
   try {
     const { ctx, musicGain } = audio();
-    musicGain.gain.value = 0.18 + settings.musicVolume * 0.5;
+    musicGain.gain.value = 0.1 + settings.musicVolume * 0.35;
     moodGain = ctx.createGain(); moodGain.gain.value = 0;
     moodGain.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.2);
     moodGain.connect(musicGain);
