@@ -25,9 +25,20 @@ NOT_NAME = {"זזזז... אני קצת עייף. לחצו עליי כדי להע
 NAME = re.compile(r"(?<![ְ-ת])([ולשה][ְ-ׇ]*)?(אוֹ?תִ?י)(?![ְ-ת])")
 
 
+# Pronunciation fixes: a word the voice says wrong -> the spelling it says right (usually full niqqud).
+# Applied as whole words, everywhere they appear. Add a line per word shira reports.
+FIXES = {
+    "הזוהר": "הַזּוֹהֵר",
+}
+FIX_RE = re.compile(r"(?<![\u05B0-\u05EA])(" + "|".join(map(re.escape, FIXES)) + r")(?![\u05B0-\u05EA])") if FIXES else None
+
+
 def speech_text(t):
     t = norm(t)
-    if t in NOT_NAME:
+    is_me = t in NOT_NAME
+    if FIX_RE:
+        t = FIX_RE.sub(lambda m: FIXES[m.group(1)], t)
+    if is_me:
         return t
     return NAME.sub(lambda m: (m.group(1) + "-" if m.group(1) else "") + "Oti", t)
 

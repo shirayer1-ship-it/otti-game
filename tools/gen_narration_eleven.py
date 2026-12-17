@@ -4,6 +4,7 @@
   node tools/dump_content.mjs
   python3 tools/gen_narration_eleven.py            # all clips -> public/audio/v/*.mp3 + manifest.json
   python3 tools/gen_narration_eleven.py --missing  # only clips that do not exist yet
+  python3 tools/gen_narration_eleven.py --older-than <unix time>  # resume: redo clips older than that
   python3 tools/gen_narration_eleven.py --only "טקסט" ["טקסט" ...]   # redo specific lines
 
 Needs the API key: an `xi-api-key` header for api.elevenlabs.io (stored as a network secret in the
@@ -19,7 +20,7 @@ from gen_narration_edge import speech_text, AF  # noqa: E402
 
 VOICE = os.environ.get("ELEVEN_VOICE", "xnTckEoe57Nc5H4ZaEVP")  # "oti" (shira's clone)
 MODEL = os.environ.get("ELEVEN_MODEL", "eleven_v3")
-SETTINGS = {"stability": 1.0, "similarity_boost": 1.0}  # closest to the recording (shira's pick)
+SETTINGS = {"stability": 0.5, "similarity_boost": 1.0}  # "natural" (shira's pick 2026-12-17: best pronunciation)
 HEAD = {"xi-api-key": os.environ["ELEVEN_API_KEY"]} if os.environ.get("ELEVEN_API_KEY") else {}
 JOBS = int(os.environ.get("JOBS", "3"))  # Starter plan allows 3 parallel requests
 
@@ -35,7 +36,7 @@ def tts(text, dst):
                     f.write(r.content)
                     raw = f.name
                 subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", raw, "-af", AF, "-ac", "1", "-ar", "24000",
-                                "-b:a", "64k", dst], check=True)
+                                "-b:a", "64k", dst], check=True, timeout=60)
                 os.unlink(raw)
                 return True
             print("  !", r.status_code, r.text[:160], flush=True)
@@ -57,6 +58,12 @@ if __name__ == "__main__":
         todo = [(k, t) for k, t in uniq.items() if t in want]
     elif "--missing" in sys.argv:
         todo = [(k, t) for k, t in uniq.items() if not os.path.exists(os.path.join(OUT, k + ".mp3"))]
+    elif "--older-than" in sys.argv:  # resume a stopped run: redo clips not written since this unix time
+        since = float(sys.argv[sys.argv.index("--older-than") + 1])
+        def fresh(k):
+            f = os.path.join(OUT, k + ".mp3")
+            return os.path.exists(f) and os.path.getsize(f) > 500 and os.path.getmtime(f) >= since
+        todo = [(k, t) for k, t in uniq.items() if not fresh(k)]
     else:
         todo = list(uniq.items())
     print(f"{len(uniq)} clips, generating {len(todo)} (~{sum(len(speech_text(t)) for _, t in todo)} chars)", flush=True)
