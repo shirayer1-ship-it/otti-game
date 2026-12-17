@@ -29,7 +29,11 @@ NAME = re.compile(r"(?<![ְ-ת])([ולשה][ְ-ׇ]*)?(אוֹ?תִ?י)(?![ְ-ת])
 # Applied as whole words, everywhere they appear. Add a line per word shira reports.
 FIXES = {
     "הזוהר": "הַזּוֹהֵר",
+    # the vowel צירה is said "tsere" (shira, 2026-12-17)
+    "צירה": "צֵרֵה", "הצירה": "הַצֵּרֵה", "והצירה": "וְהַצֵּרֵה", "וצירה": "וְצֵרֵה",
+    "צֵירֵה": "צֵרֵה", "וְצֵירֵה": "וְצֵרֵה",
 }
+FIXES = {norm(k): v for k, v in FIXES.items()}
 FIX_RE = re.compile(r"(?<![\u05B0-\u05EA])(" + "|".join(map(re.escape, FIXES)) + r")(?![\u05B0-\u05EA])") if FIXES else None
 
 
