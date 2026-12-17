@@ -18,6 +18,9 @@ import { refreshMusic, requestMusic } from '../audio/music';
 import { avatarImg } from '../components/ui';
 import { randInt } from '../utils/rng';
 import { useEffect } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { useAccess } from '../access/access';
+import { AccessCodeModal } from '../access/AccessCodeModal';
 
 const STATUS_HE: Record<Status, [string, string]> = {
   new: ['עוד לא תורגל', '#ddd'], learning: ['בלמידה', '#ffe7a3'], good: ['טוב', '#c9f2c0'], mastered: ['שולט', '#8fe07f'], 'needs-work': ['כדאי לחזק', '#ffc7c7'],
@@ -68,6 +71,8 @@ function Dashboard() {
   const [tab, setTab] = useState<'progress' | 'settings' | 'profiles' | 'data'>('progress');
   const [pid, setPid] = useState(save.activeId ?? save.profiles[0]?.id);
   const p = save.profiles.find((x) => x.id === pid);
+  const full = useAccess();
+  const [askCode, setAskCode] = useState(false);
   return (
     <div className="layer parents" style={{ background: '#f6f3fb', display: 'flex', flexDirection: 'column' }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '14px 30px', background: 'linear-gradient(90deg,#5b1fb0,#8a3ffc)', color: '#fff' }}>
@@ -78,6 +83,8 @@ function Dashboard() {
           ))}
         </nav>
         <div style={{ flex: 1 }} />
+        {full ? <span style={{ fontSize: 20, fontWeight: 700 }}>✓ גרסה מלאה</span>
+          : <button className="btn3d green" style={{ fontSize: 22, padding: '8px 20px' }} onClick={() => setAskCode(true)}>הזנת קוד גישה</button>}
         <button className="btn3d orange" style={{ fontSize: 24, padding: '8px 24px' }} onClick={() => { refreshMusic(); go(save.activeId ? 'map' : 'profiles'); }}>חזרה למשחק</button>
       </header>
       {save.profiles.length > 1 && tab !== 'settings' && tab !== 'data' && (
@@ -95,6 +102,7 @@ function Dashboard() {
         {tab === 'profiles' && (p ? <ProfilesPanel p={p} onDeleted={() => setPid(getState().profiles[0]?.id)} /> : <p style={{ fontSize: 24 }}>אין עדיין פרופילים.</p>)}
         {tab === 'data' && <DataPanel />}
       </main>
+      <AnimatePresence>{askCode && <AccessCodeModal onClose={() => setAskCode(false)} onUnlocked={() => setAskCode(false)} />}</AnimatePresence>
     </div>
   );
 }
