@@ -14,6 +14,8 @@ import { narrator } from '../audio/narrator';
 import { fx } from '../animations/fx';
 import { chestsAvailable, openChest, ItemDef } from '../progress/rewards';
 import { Logo } from './Splash';
+import { stationNeedsCode } from '../access/access';
+import { AccessCodeModal } from '../access/AccessCodeModal';
 
 export const MAP_POS: [number, number][] = [
   [330, 318], [660, 296], [985, 316], [1318, 352], [1140, 530], [805, 528], [470, 524], [540, 745], [880, 758], [1190, 768],
@@ -40,6 +42,7 @@ export function MapScene() {
   const cam = useAnimationControls();
   const [walking, setWalking] = useState<number | null>(null);
   const [chestItem, setChestItem] = useState<ItemDef | null | undefined>(undefined);
+  const [askCode, setAskCode] = useState<number | null>(null);
   const busy = useRef(false);
 
   const current = useMemo(() => {
@@ -82,6 +85,7 @@ export function MapScene() {
     const sp = profile.stations[n];
     const [x, y] = MAP_POS[n - 1];
     if (!sp.unlocked) { sfx('oops'); playMood('think', 1500); narrator.say(UI.stationLocked); return; }
+    if (stationNeedsCode(n)) { sfx('magic'); narrator.stop(); setAskCode(n); return; }
     busy.current = true;
     sfx('whoosh');
     setWalking(n);
@@ -194,6 +198,9 @@ export function MapScene() {
           <Img src="assets/props/chest.webp" style={{ width: 130 }} />
         </motion.button>
       )}
+      <AnimatePresence>
+        {askCode !== null && <AccessCodeModal onClose={() => setAskCode(null)} onUnlocked={() => { const n = askCode; setAskCode(null); setTimeout(() => enter(n), 600); }} />}
+      </AnimatePresence>
       <AnimatePresence>
         {chestItem !== undefined && (
           <motion.div className="layer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setChestItem(undefined)}
