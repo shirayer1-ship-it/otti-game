@@ -35,9 +35,22 @@ FIXES = {
     "הסגול": "הַסֶּגּוֹל",  # "segol", not "sgol"
 }
 FIXES = {norm(k): v for k, v in FIXES.items()}
-# A clip that is one word alone, said wrong: the exact text that the voice says right (shira picked each).
+# Whole clips said wrong: original text -> the exact text the voice says right (from shira's review list).
+# A word alone often needs a period; a word inside a sentence gets niqqud on that word only.
 WHOLE = {
     "סֶגּוֹל": "סֶגּוֹל.",
+    "חוֹלָם": "חוֹלָם.",
+    "יופי! עכשיו בחר דמות שתצא איתי למסע.": "יופי! עכשיו בְּחַר דמות שתצא איתי למסע.",
+    "יופי! עכשיו בחרי דמות שתצא איתי למסע.": "יופי! עכשיו בִּחְרִי דמות שתצא איתי למסע.",
+    "אפשר להמשיך בדיוק מאיפה שעצרנו. לחצי על התחנה הזוהרת!": "אפשר להמשיך בדיוק מאיפה שעצרנו. לִחְצִי על התחנה הַזּוֹהֶרֶת!",
+    "קראת את זה כמו גדול!": "קָרָאתָ את זה כמו גדול!",
+    "קראת את זה כמו גדולה!": "קָרָאת את זה כמו גדולה!",
+    "רמז! זה זוהר עכשיו.": "רמז! זה זוֹהֵר עכשיו.",
+    "הצלחת! השלמת את כל התחנה! תראה מה קיבלת!": "הֶצְלַחְתָּ! הִשְׁלַמְתָּ את כל התחנה! תראה מה קִבַּלְתָּ!",
+    "הצלחת! השלמת את כל התחנה! תראי מה קיבלת!": "הֶצְלַחְתְּ! הִשְׁלַמְתְּ את כל התחנה! תראי מה קִבַּלְתְּ!",
+    "הי הי הי! זה מדגדג!": "הי הי הי! זה מְדַגְדֵּג!",
+    "לחצו עליי, אני מדגדג!": "לחצו עליי, אני מְדַגְדֵּג!",
+    "אני נראה מצחיק?": "אני נִרְאֶה מצחיק?",
 }
 WHOLE = {norm(k): v for k, v in WHOLE.items()}
 FIX_RE = re.compile(r"(?<![\u05B0-\u05EA])(" + "|".join(map(re.escape, FIXES)) + r")(?![\u05B0-\u05EA])") if FIXES else None
@@ -46,11 +59,12 @@ FIX_RE = re.compile(r"(?<![\u05B0-\u05EA])(" + "|".join(map(re.escape, FIXES)) +
 def speech_text(t):
     t = norm(t)
     is_me = t in NOT_NAME
-    if FIX_RE:
+    if t in WHOLE:
+        t = WHOLE[t]
+    elif FIX_RE:
         t = FIX_RE.sub(lambda m: FIXES[m.group(1)], t)
     if is_me:
         return t
-    t = WHOLE.get(t, t)
     return NAME.sub(lambda m: (m.group(1) + "-" if m.group(1) else "") + "Oti", t)
 
 
