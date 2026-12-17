@@ -40,7 +40,12 @@ FIXES = {
     # review list 3: plural imperatives, everywhere
     "ציירו": "צַיְּרוּ", "מצאו": "מִצְאוּ", "ומצאו": "וּמִצְאוּ", "אספו": "אִסְפוּ", "גררו": "גָּרְרוּ",
     "בנו": "בְּנוּ", "ובנו": "וּבְנוּ", "בחרו": "בִּחְרוּ", "ובחרו": "וּבִחְרוּ", "הטיסו": "הַטִּיסוּ",
-    "חולם": "Cholam", "החולם": "הַ-Cholam",
+    "חולם": "Cholam", "החולם": "הַ-Cholam", "חוֹלָם": "Cholam",
+    # review list 5: Latin spelling straight away (niqqud alone kept failing)
+    "גרות": "garot", "ופתח": "u-patach", "וּפַתָּח": "u-patach", "פתח": "patach", "הבריאו": "hevriu",
+    "השקטים": "ha-shketim", "שווא": "shva", "השווא": "ha-shva", "למראה": "la-mar'a",
+    "מצפה": "mitspe", "במצפה": "be-mitspe", "למצפה": "le-mitspe", "ו": "vav", "המוכרים": "ha-mochrim",
+    "עזרו": "izru",
 }
 FIXES = {norm(k): v for k, v in FIXES.items()}
 # Whole clips said wrong: original text -> the exact text the voice says right (from shira's review list).
@@ -66,7 +71,7 @@ WHOLE = {
     "בשווא הזה שומעים צליל, או שהוא שקט?": "ba-shva הזה שומעים צליל, או שהוא שקט?",
 }
 WHOLE = {norm(k): v for k, v in WHOLE.items()}
-FIX_RE = re.compile(r"(?<![\u05B0-\u05EA])(" + "|".join(map(re.escape, FIXES)) + r")(?![\u05B0-\u05EA])") if FIXES else None
+FIX_RE = re.compile(r"(?<![\u05B0-\u05EA\u05F3])(" + "|".join(map(re.escape, FIXES)) + r")(?![\u05B0-\u05EA])") if FIXES else None
 
 
 def speech_text(t):
