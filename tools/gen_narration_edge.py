@@ -46,6 +46,10 @@ FIXES = {
     "השקטים": "ha-shketim", "שווא": "shva", "השווא": "ha-shva", "למראה": "la-mar'a",
     "מצפה": "mitspe", "במצפה": "be-mitspe", "למצפה": "le-mitspe", "ו": "vav", "המוכרים": "ha-mochrim",
     "עזרו": "izru",
+    # review list 6
+    "ישנות": "yeshenot", "שני חברים": "shney chaverim", "תפוס": "tfos", "הפתח": "ha-patach", "והפתח": "ve-ha-patach",
+    "חולה": "chola", "האכילו": "ha-achilu", "למבחנות": "la-mavchenot", "מעבדת": "ma'abadat",
+    "בחרו": "bichru", "ובחרו": "u-vichru",
 }
 FIXES = {norm(k): v for k, v in FIXES.items()}
 # Whole clips said wrong: original text -> the exact text the voice says right (from shira's review list).
