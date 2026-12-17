@@ -35,6 +35,11 @@ FIXES = {
     "הסגול": "הַסֶּגּוֹל",  # "segol", not "sgol"
 }
 FIXES = {norm(k): v for k, v in FIXES.items()}
+# A clip that is one word alone, said wrong: the exact text that the voice says right (shira picked each).
+WHOLE = {
+    "סֶגּוֹל": "סֶגּוֹל.",
+}
+WHOLE = {norm(k): v for k, v in WHOLE.items()}
 FIX_RE = re.compile(r"(?<![\u05B0-\u05EA])(" + "|".join(map(re.escape, FIXES)) + r")(?![\u05B0-\u05EA])") if FIXES else None
 
 
@@ -45,6 +50,7 @@ def speech_text(t):
         t = FIX_RE.sub(lambda m: FIXES[m.group(1)], t)
     if is_me:
         return t
+    t = WHOLE.get(t, t)
     return NAME.sub(lambda m: (m.group(1) + "-" if m.group(1) else "") + "Oti", t)
 
 
