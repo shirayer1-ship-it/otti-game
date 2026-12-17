@@ -37,6 +37,10 @@ FIXES = {
     "קראו": "קִרְאוּ", "וקראו": "וְקִרְאוּ",  # kir'u (imperative), everywhere
     "לחצו": "לִחְצוּ",  # lichtsu, everywhere
     "הברה": "הֲבָרָה", "אתכם": "אֶתְכֶם", "המדברות": "הַמְּדַבְּרוֹת", "הבית": "הַבַּיִת",
+    # review list 3: plural imperatives, everywhere
+    "ציירו": "צַיְּרוּ", "מצאו": "מִצְאוּ", "ומצאו": "וּמִצְאוּ", "אספו": "אִסְפוּ", "גררו": "גָּרְרוּ",
+    "בנו": "בְּנוּ", "ובנו": "וּבְנוּ", "בחרו": "בִּחְרוּ", "ובחרו": "וּבִחְרוּ", "הטיסו": "הַטִּיסוּ",
+    "חולם": "Cholam", "החולם": "הַ-Cholam",
 }
 FIXES = {norm(k): v for k, v in FIXES.items()}
 # Whole clips said wrong: original text -> the exact text the voice says right (from shira's review list).
@@ -56,6 +60,7 @@ WHOLE = {
     "הי הי הי! זה מדגדג!": "הי הי הי! זה medagdég!",
     "לחצו עליי, אני מדגדג!": "לחצו עליי, אני מְדַגְדֵּג!",
     "אני נראה מצחיק?": "אני nireh מצחיק?",
+    "תפסו רק את": "תפסו רק אֶת",
 }
 WHOLE = {norm(k): v for k, v in WHOLE.items()}
 FIX_RE = re.compile(r"(?<![\u05B0-\u05EA])(" + "|".join(map(re.escape, FIXES)) + r")(?![\u05B0-\u05EA])") if FIXES else None
