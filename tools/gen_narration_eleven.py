@@ -28,6 +28,17 @@ KEEP = {"eeccf640"}
 JOBS = int(os.environ.get("JOBS", "3"))  # Starter plan allows 3 parallel requests
 
 
+def clean(raw, dst):
+    """Trim silence, then normalise loudness. Two ffmpeg runs: silenceremove followed by loudnorm in one
+    filter chain sometimes hangs forever (ffmpeg bug), so the trimmed audio goes through a wav file."""
+    trim, norm_ = AF.rsplit(",loudnorm", 1)
+    wav = raw + ".wav"
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", raw, "-af", trim, wav], check=True, timeout=60)
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", wav, "-af", "loudnorm" + norm_, "-ac", "1",
+                    "-ar", "24000", "-b:a", "64k", dst], check=True, timeout=60)
+    os.unlink(wav)
+
+
 def tts(text, dst):
     for attempt in range(5):
         try:
@@ -38,8 +49,7 @@ def tts(text, dst):
                 with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
                     f.write(r.content)
                     raw = f.name
-                subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", raw, "-af", AF, "-ac", "1", "-ar", "24000",
-                                "-b:a", "64k", dst], check=True, timeout=60)
+                clean(raw, dst)
                 os.unlink(raw)
                 return True
             print("  !", r.status_code, r.text[:160], flush=True)
