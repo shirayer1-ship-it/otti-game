@@ -22,6 +22,9 @@ VOICE = os.environ.get("ELEVEN_VOICE", "xnTckEoe57Nc5H4ZaEVP")  # "oti" (shira's
 MODEL = os.environ.get("ELEVEN_MODEL", "eleven_v3")
 SETTINGS = {"stability": 0.5, "similarity_boost": 1.0}  # "natural" (shira's pick 2026-12-17: best pronunciation)
 HEAD = {"xi-api-key": os.environ["ELEVEN_API_KEY"]} if os.environ.get("ELEVEN_API_KEY") else {}
+# Clips edited by hand (shira approved them); a full run leaves them alone. eeccf640 = "צֵירֵה" alone,
+# cut from the sentence clip 05356518 (4.63s-5.20s), because the voice never said the word right on its own.
+KEEP = {"eeccf640"}
 JOBS = int(os.environ.get("JOBS", "3"))  # Starter plan allows 3 parallel requests
 
 
@@ -66,6 +69,8 @@ if __name__ == "__main__":
         todo = [(k, t) for k, t in uniq.items() if not fresh(k)]
     else:
         todo = list(uniq.items())
+    if "--only" not in sys.argv:
+        todo = [(k, t) for k, t in todo if k not in KEEP]
     print(f"{len(uniq)} clips, generating {len(todo)} (~{sum(len(speech_text(t)) for _, t in todo)} chars)", flush=True)
     failed = []
     with cf.ThreadPoolExecutor(JOBS) as ex:
