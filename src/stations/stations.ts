@@ -85,7 +85,7 @@ export const STATIONS: StationDef[] = [
     n: 3, title: 'שְׁוָא', world: 'פארק הצלילים השקטים', bg: 'assets/bg/s3.webp', mood: 'park', color: '#2fbf71', ambient: 'leaves', landmark: 'assets/map/m3.webp', focus: ['shva'],
     intro: ['ברוכים הבאים לפארק הצלילים השקטים!', 'כאן גר השווא: שתי נקודות קטנות, אחת מעל השנייה.', 'לפעמים השווא שקט, ולפעמים שומעים אותו קצת. בואו נכיר אותו!'],
     activities: [
-      A({ id: 's3-teach', engine: 'teach-vowel', title: 'מכירים את השווא', icon: P('bench'), intro: 'זה השווא. בתחילת מילה שומעים אותו קצת, כמו במילה שְׁמַע. באמצע מילה הוא בדרך כלל שקט, כמו במילה יַלְדָּה.', props: { vowels: ['shva'], words: ['יַלְדָּה', 'מַלְכָּה', 'שְׁמַע', 'דְּבַשׁ'] }, pos: [330, 620] }),
+      A({ id: 's3-teach', engine: 'teach-vowel', title: 'מכירים את השווא', icon: P('bench'), intro: 'זה השווא. בתחילת מילה שומעים אותו קצת, כמו במילה מְנוֹרָה. באמצע מילה הוא בדרך כלל שקט, כמו במילה יַלְדָּה.', props: { vowels: ['shva'], words: ['יַלְדָּה', 'מַלְכָּה', 'מְנוֹרָה', 'דְּבַשׁ'] }, pos: [330, 620] }),
       A({ id: 's3-signs', engine: 'pop', skin: 'leaf', title: 'מי עם שווא?', icon: P('../map/m3'), intro: 'עלים נושרים מהעצים! תפסו רק את העלים עם הניקוד שאני מבקש.', rounds: (p) => G.markFindRounds(p, 6, ['shva', 'kamatz', 'patach']), pos: [560, 400] }),
       A({ id: 's3-train', engine: 'build', skin: 'wagon', title: 'רכבת ההברות', icon: P('wagon'), intro: 'חברו את קרונות ההברות כדי לבנות מילה, והרכבת תיסע!', rounds: (p) => G.buildWordRounds(p, 5, 3, ['shva']), pos: [820, 640] }),
       A({ id: 's3-listen', engine: 'choice', skin: 'sign', title: 'מילים מנוקדות', icon: W('bench'), intro: 'הקשיבו למילה, ומצאו את השלט שעליו היא כתובה.', rounds: (p) => G.wordListenRounds(p, 6, 3, ['shva']), pos: [1060, 420] }),
