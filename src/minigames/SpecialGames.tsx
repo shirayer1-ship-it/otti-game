@@ -255,7 +255,9 @@ export function TraceGame() {
   const rounds = useActRounds();
   const api = useRounds(rounds, { successMs: 2000 });
   const BOX = { x: 560, y: 150, s: 560 };
-  const letter = api ? letterById(api.round.target.meta!.letter) : null;
+  // a round may carry its own stroke guide (digits in the kindergarten numbers world)
+  const meta = api?.round.target.meta;
+  const letter = api ? (meta?.strokes ? { id: api.round.target.id, char: api.round.target.text, name: api.round.target.say ?? api.round.target.text, strokes: meta.strokes as number[][][] } : letterById(meta!.letter)) : null;
   const strokes = useMemo(() => (letter ? letter.strokes.map((s) => densify(s)) : []), [letter?.id]);
   const [si, setSi] = useState(0);
   const [hit, setHit] = useState<number>(0);

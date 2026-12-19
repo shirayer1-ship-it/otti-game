@@ -6,13 +6,14 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { LETTERS, BASE_LETTERS, SYLLABLE_CONSONANTS } from './letters';
-import { WORDS } from './words';
+import { LETTERS, BASE_LETTERS, SYLLABLE_CONSONANTS, letterById } from './letters';
+import { WORDS, wordById } from './words';
 import { SYLLABLES } from './syllables';
 import { SENTENCES } from './sentences';
 import { STORIES, TREASURE_CLUES } from './stories';
 import { analyzeVowels, soundGroup, VOWELS, VowelId } from './niqqud';
 import { STATIONS } from '../stations/stations';
+import { LESSONS } from '../kinder/lessons';
 import type { Round, Token } from '../game/types';
 
 const ROOT = resolve(__dirname, '../..');
@@ -137,6 +138,23 @@ describe('stations', () => {
       });
     }
   }
+});
+
+describe('world 0 (kindergarten) lessons', () => {
+  it('every lesson word exists, is illustrated and starts (or does not start) with the letter', () => {
+    for (const lesson of Object.values(LESSONS)) {
+      const ch = letterById(lesson.letter).char;
+      for (const id of [...lesson.words, ...lesson.others, ...lesson.mnemonic.foods]) {
+        const w = wordById(id);
+        expect(w, id).toBeTruthy();
+        expect(w!.image && asset(w!.image), id).toBeTruthy();
+      }
+      for (const id of lesson.words) expect(wordById(id)!.plain[0], id).toBe(ch);
+      for (const id of lesson.others) expect(wordById(id)!.plain[0], id).not.toBe(ch);
+      expect(lesson.words.length).toBeGreaterThanOrEqual(6);
+      expect(lesson.others.length).toBeGreaterThanOrEqual(4);
+    }
+  });
 });
 
 describe('source references', () => {

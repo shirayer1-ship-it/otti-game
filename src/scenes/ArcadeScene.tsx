@@ -56,7 +56,7 @@ export function ArcadeScene() {
 
   const env = useMemo<EngineEnv | null>(() => {
     if (!playing) return null;
-    const station = STATIONS[Math.min(st, 10) - 1];
+    const station = STATIONS.find((s) => s.n === Math.min(st, 10))!;
     const act: ActivityDef = { id: 'arcade-' + playing.id, engine: playing.engine, title: playing.title, icon: playing.icon, intro: '', skin: playing.skin, props: { ...playing.props, pairs: st <= 1 ? 'letters' : 'words', station: Math.max(2, st) }, rounds: playing.rounds(st, vowels), pos: [0, 0] };
     return {
       act, station, otti: playMood,

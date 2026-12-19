@@ -12,6 +12,8 @@ import { EngineCtx, EngineEnv } from '../minigames/core';
 import { ChoiceGame, PopGame, CatchGame, FishingGame, FlyGame, RaceGame, JumpGame, MazeGame } from '../minigames/ChoiceGames';
 import { DragGame, BuildGame, SortGame, StoryOrderGame } from '../minigames/DragGames';
 import { ExploreLetters, TeachVowel, HiddenGame, TraceGame, MemoryGame, TrainGame, SceneGame, CommandGame, StoryGame } from '../minigames/SpecialGames';
+import { MeetLetter, Mnemonic, StartsWith, YesNo, FeastActivity } from '../kinder/KinderGames';
+import { MeetNumber, CountGame, MathGame } from '../gan/NumberGames';
 import { Otti, useOttiMood } from '../characters/Otti';
 import { Ambient } from '../animations/Ambient';
 import { Icon, Img, PauseOverlay, ProfileChip, RoundButton, SpeechBubble, speakLine, say } from '../components/ui';
@@ -25,14 +27,16 @@ import { completeActivity, completeStation, itemById, STICKERS } from '../progre
 import { setJustUnlocked } from './MapScene';
 import { sleep } from '../utils/rng';
 
-const ENGINES: Record<EngineId, ComponentType> = {
+export const ENGINES: Record<EngineId, ComponentType> = {
   'explore-letters': ExploreLetters, 'teach-vowel': TeachVowel, pop: PopGame, choice: ChoiceGame, drag: DragGame, hidden: HiddenGame,
   trace: TraceGame, memory: MemoryGame, train: TrainGame, build: BuildGame, sort: SortGame, catch: CatchGame, fishing: FishingGame,
   fly: FlyGame, race: RaceGame, jump: JumpGame, maze: MazeGame, scene: SceneGame, command: CommandGame, story: StoryGame, 'story-order': StoryOrderGame,
+  'meet-letter': MeetLetter, mnemonic: Mnemonic, 'starts-with': StartsWith, 'yes-no': YesNo, feast: FeastActivity,
+  'meet-number': MeetNumber, count: CountGame, math: MathGame,
 };
 /** Engines where Otti is part of the game itself (no guide Otti in the corner). */
 const OWN_OTTI: EngineId[] = ['jump', 'maze', 'command', 'story'];
-export const COSTUME: Record<number, string> = { 1: 'h_party', 2: 'h_cap', 3: 'h_pirate', 4: 'h_wizard', 5: 'h_astro', 6: 'h_pirate', 7: 'h_chef', 8: 'h_wizard', 9: 'h_flower', 10: 'h_crown' };
+export const COSTUME: Record<number, string> = { 0: 'h_bow', 1: 'h_party', 2: 'h_cap', 3: 'h_pirate', 4: 'h_wizard', 5: 'h_astro', 6: 'h_pirate', 7: 'h_chef', 8: 'h_wizard', 9: 'h_flower', 10: 'h_crown' };
 const hatImg = (id?: string) => (id ? `assets/decor/${id}.webp` : undefined);
 
 type Phase = 'intro' | 'hub' | 'actintro' | 'activity' | 'actdone' | 'finaleintro' | 'finale' | 'reward';
@@ -226,7 +230,7 @@ function Hub({ def, onPick, onFinale, allDone }: { def: StationDef; onPick: (a: 
 }
 
 // ---------------------------------------------------------------- activity title card
-function ActIntro({ act, def, onGo }: { act: ActivityDef; def: StationDef; onGo: () => void }) {
+export function ActIntro({ act, def, onGo }: { act: ActivityDef; def: StationDef; onGo: () => void }) {
   const fired = useRef(false);
   const goOnce = () => { if (fired.current) return; fired.current = true; narrator.stop(); onGo(); };
   useEffect(() => {
@@ -255,7 +259,7 @@ function ActIntro({ act, def, onGo }: { act: ActivityDef; def: StationDef; onGo:
 }
 
 // ---------------------------------------------------------------- activity completed
-function ActDone({ stars, onNext, onAgain }: { stars: number; onNext: () => void; onAgain: () => void }) {
+export function ActDone({ stars, onNext, onAgain }: { stars: number; onNext: () => void; onAgain: () => void }) {
   useEffect(() => {
     sfx('bigSuccess'); fx.confettiRain(2);
     speakLine(PHRASES.activityDone);
@@ -280,7 +284,7 @@ function ActDone({ stars, onNext, onAgain }: { stars: number; onNext: () => void
   );
 }
 
-function FinaleIntro({ def, onGo }: { def: StationDef; onGo: () => void }) {
+export function FinaleIntro({ def, onGo }: { def: StationDef; onGo: () => void }) {
   useEffect(() => { let alive = true; (async () => { sfx('magic'); await narrator.say(def.finaleIntro); if (alive) onGo(); })(); return () => { alive = false; }; }, []);
   return (
     <motion.div className="layer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => { narrator.stop(); onGo(); }} style={{ display: 'grid', placeItems: 'center', background: 'radial-gradient(circle, rgba(255,230,120,.35), rgba(30,10,60,.6))' }}>

@@ -5,3 +5,4 @@ tools/.raw
 tests/e2e/out
 __pycache__/
 *.tsbuildinfo
+dist-gan/

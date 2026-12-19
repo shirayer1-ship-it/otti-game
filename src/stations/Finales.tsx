@@ -21,10 +21,11 @@ import { narrator } from '../audio/narrator';
 import { UI } from '../content/uiLines';
 import { shuffle, rand } from '../utils/rng';
 import { Ambient } from '../animations/Ambient';
+import { FeastFinale } from '../kinder/KinderGames';
 
 type Gen = () => Round[];
 const P = () => activeProfile();
-const ROUNDS: Record<Exclude<FinaleId, 'chest'>, Gen> = {
+const ROUNDS: Record<Exclude<FinaleId, 'chest' | 'feast'>, Gen> = {
   parade: () => G.syllableListenRounds(P(), 4, ['kamatz', 'patach']),
   train: () => G.wordPictureRounds(P(), 5, 3, ['shva'], 'picture-to-word'),
   mirror: () => G.wordPictureRounds(P(), 5, 4, ['hiriq'], 'word-to-picture'),
@@ -53,7 +54,8 @@ export function FinaleScene({ station, onDone }: { station: StationDef; onDone: 
   return (
     <EngineCtx.Provider value={env}>
       <div className="layer">
-        {station.finale === 'chest' ? <ChestFinale phase={phase} onEnd={() => setPhase('end')} onDone={onDone} mood={mood} />
+        {station.finale === 'feast' ? <FeastFinale onDone={onDone} />
+          : station.finale === 'chest' ? <ChestFinale phase={phase} onEnd={() => setPhase('end')} onDone={onDone} mood={mood} />
           : <QuizFinale id={station.finale} phase={phase} onDone={onDone} mood={mood} setMood={setMood} />}
       </div>
     </EngineCtx.Provider>
@@ -98,7 +100,7 @@ function ChestFinale({ phase, onEnd, onDone, mood }: { phase: string; onEnd: () 
 }
 
 // ---------------------------------------------------------------- generic "read to build the spectacle"
-function QuizFinale({ id, phase, onDone, mood, setMood }: { id: Exclude<FinaleId, 'chest'>; phase: string; onDone: () => void; mood: OttiMood; setMood: (m: OttiMood) => void }) {
+function QuizFinale({ id, phase, onDone, mood, setMood }: { id: Exclude<FinaleId, 'chest' | 'feast'>; phase: string; onDone: () => void; mood: OttiMood; setMood: (m: OttiMood) => void }) {
   const rounds = useMemo(() => ROUNDS[id](), []);
   const api = useRounds(rounds, { successMs: 1700 });
   const [done, setDone] = useState(0);
@@ -147,7 +149,7 @@ function QuizFinale({ id, phase, onDone, mood, setMood }: { id: Exclude<FinaleId
 }
 
 /** The big visual of each finale, driven by progress (0..total). */
-function Spectacle({ id, progress, total, end, mood }: { id: Exclude<FinaleId, 'chest'>; progress: number; total: number; end: boolean; mood: OttiMood }) {
+function Spectacle({ id, progress, total, end, mood }: { id: Exclude<FinaleId, 'chest' | 'feast'>; progress: number; total: number; end: boolean; mood: OttiMood }) {
   const f = progress / total;
   const otti = (size = 240, style: React.CSSProperties = { left: 40, bottom: -10 }) => <div style={{ position: 'absolute', ...style, zIndex: 4 }}><Otti size={size} mood={mood} /></div>;
   switch (id) {

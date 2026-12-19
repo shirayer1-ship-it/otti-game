@@ -39,7 +39,7 @@ export function App() {
     return () => clearInterval(iv);
   }, []);
 
-  const backdrop = nav.screen === 'station' && nav.station ? stationByN(nav.station).bg : nav.screen === 'house' ? 'assets/bg/house.webp' : nav.screen === 'map' ? 'assets/bg/map.webp' : 'assets/bg/intro.webp';
+  const backdrop = nav.screen === 'station' && nav.station != null ? stationByN(nav.station).bg : nav.screen === 'house' ? 'assets/bg/house.webp' : nav.screen === 'map' ? 'assets/bg/map.webp' : 'assets/bg/intro.webp';
   const key = nav.screen + (nav.station ?? '') + (nav.activity ?? '') + (nav.arcadeGame ?? '');
   const from = nav.from ?? { x: 800, y: 450 };
   const irisIn = nav.screen === 'station' || nav.screen === 'house' || nav.screen === 'arcade';
@@ -56,7 +56,7 @@ export function App() {
           {nav.screen === 'profiles' && <ProfileSelect />}
           {nav.screen === 'create' && <ProfileCreate />}
           {nav.screen === 'map' && profile && <MapScene />}
-          {nav.screen === 'station' && profile && nav.station && <StationScene />}
+          {nav.screen === 'station' && profile && nav.station != null && <StationScene />}
           {nav.screen === 'house' && profile && <HouseScene />}
           {nav.screen === 'arcade' && profile && <ArcadeScene />}
           {nav.screen === 'parents' && <ParentsArea />}

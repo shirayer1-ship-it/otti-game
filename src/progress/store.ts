@@ -61,7 +61,8 @@ export interface Settings {
 
 export interface SaveData { version: 2; profiles: Profile[]; activeId?: string; settings: Settings }
 
-const KEY = 'otti-save-v2';
+// the kindergarten app ("הגן של אותי", VITE_APP=gan) keeps its own save, separate from the reading journey
+const KEY = (import.meta as any).env?.VITE_APP === 'gan' ? 'otti-gan-save-v1' : 'otti-save-v2';
 const defaultSettings: Settings = {
   music: true, voice: true, sfx: true, musicVolume: 0.5, reducedMotion: false, voiceProvider: 'auto',
   sessionMinutes: 20, micEnabled: false, captions: true,

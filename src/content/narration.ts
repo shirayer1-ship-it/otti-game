@@ -9,6 +9,8 @@ import { STORIES, TREASURE_CLUES } from './stories';
 import { VOWELS } from './niqqud';
 import { INSTR } from '../learning/generators';
 import { STATIONS } from '../stations/stations';
+import { LESSONS, K } from '../kinder/lessons';
+import { NUM_NAMES } from '../gan/content';
 
 export interface NarrationItem { text: string; kind: string }
 
@@ -23,6 +25,13 @@ export function allNarration(): NarrationItem[] {
     add(s.title, 'station'); add(s.world, 'station'); if (s.n > 1) add(startHereLine(s.world), 'ui'); s.intro.forEach((t) => add(t, 'station')); add(s.finaleIntro, 'station'); add(s.reward.medalName, 'station');
     s.activities.forEach((a) => { add(a.intro, 'activity'); add(a.title, 'activity'); (a.props?.words ?? []).forEach((w: string) => add(w, 'word')); });
   });
+  // world 0 (kindergarten)
+  Object.values(K).forEach((t) => add(t, 'kinder'));
+  Object.values(LESSONS).forEach((l) => {
+    l.mnemonic.story.forEach((t) => add(t, 'kinder')); add(l.mnemonic.yum, 'kinder'); add(l.mnemonic.closing, 'kinder');
+    add(`${K.notThis}-${l.sound}`, 'kinder');
+  });
+  NUM_NAMES.forEach((t) => add(t, 'number'));
   Object.values(VOWELS).forEach((v) => add(v.name, 'vowel'));
   LETTERS.forEach((l) => add(l.name, 'letter'));
   SYLLABLES.forEach((s) => add(s.text, 'syllable'));

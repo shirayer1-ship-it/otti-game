@@ -10,7 +10,11 @@ import * as G from '../learning/generators';
 
 export type EngineId =
   | 'explore-letters' | 'teach-vowel' | 'pop' | 'choice' | 'drag' | 'hidden' | 'trace' | 'memory' | 'train'
-  | 'build' | 'sort' | 'catch' | 'fishing' | 'fly' | 'race' | 'jump' | 'maze' | 'scene' | 'command' | 'story' | 'story-order';
+  | 'build' | 'sort' | 'catch' | 'fishing' | 'fly' | 'race' | 'jump' | 'maze' | 'scene' | 'command' | 'story' | 'story-order'
+  // world 0 (kindergarten)
+  | 'meet-letter' | 'mnemonic' | 'starts-with' | 'yes-no' | 'feast'
+  // הגן של אותי – numbers
+  | 'meet-number' | 'count' | 'math';
 
 export type Skin = 'balloon' | 'bubble' | 'star' | 'shell' | 'scoop' | 'card' | 'bed' | 'mirror' | 'sign' | 'planet' | 'book' | 'speech' | 'stone' | 'tube' | 'wagon' | 'meteor' | 'drum' | 'leaf' | 'monster' | 'mound' | 'customer' | 'gate';
 
@@ -27,7 +31,7 @@ export interface ActivityDef {
   pos: [number, number];      // spot position in the world (stage px)
 }
 
-export type FinaleId = 'chest' | 'parade' | 'train' | 'mirror' | 'rocket' | 'castle' | 'cone' | 'bigbook' | 'party' | 'treasure';
+export type FinaleId = 'feast' | 'chest' | 'parade' | 'train' | 'mirror' | 'rocket' | 'castle' | 'cone' | 'bigbook' | 'party' | 'treasure';
 
 export interface StationDef {
   n: number;
