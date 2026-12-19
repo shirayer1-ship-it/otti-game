@@ -160,7 +160,9 @@ export const DIGIT_STROKES: Record<string, number[][][]> = {
 export const numToken = (n: number): Token => ({ id: 'N' + n, kind: 'text', text: String(n), say: NUM_NAMES[n], skill: 'num:' + n, meta: { num: n, label: true } });
 
 function countRounds(n: number): Round[] {
-  const targets = shuffle([n, n, Math.max(1, n - 1), Math.max(1, n - 2)]).slice(0, n <= 2 ? 3 : 4);
+  // the station's number twice, plus two other amounts close to it (so number 1 also asks about 2 and 3)
+  const others = shuffle([n - 2, n - 1, n + 1, n + 2].filter((x) => x >= 1 && x <= 20 && x !== n)).slice(0, 2);
+  const targets = shuffle([n, n, ...others]);
   return targets.map((t, i) => {
     const near = shuffle([t - 1, t + 1, t + 2, t - 2].filter((x) => x >= 1 && x <= 20 && x !== t)).slice(0, 2);
     return { id: 'ct' + i, prompt: [K.howMany], promptText: K.howMany, target: numToken(t), options: shuffle([t, ...near]).map(numToken), skills: ['num:' + t], data: { count: t, item: pick(COUNTABLES) } };

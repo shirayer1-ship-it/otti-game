@@ -13,7 +13,7 @@ import type { OttiMood } from '../characters/Otti';
 import { narrator } from '../audio/narrator';
 import { sfx } from '../audio/sfx';
 import { fx } from '../animations/fx';
-import { PHRASES } from '../content/phrases';
+import { PHRASES, type Line } from '../content/phrases';
 import { speakLine } from '../components/ui';
 import { updateProfile, activeProfile } from '../progress/store';
 import { applyAnswer } from '../learning/mastery';
@@ -26,6 +26,8 @@ export interface EngineEnv {
   station: StationDef;
   otti: (m: OttiMood, ms?: number) => void;
   finish: (r: { rounds: number; firstTry: number }) => void;
+  /** Praise lines for a right answer (default PHRASES.success, which talks about reading). */
+  success?: Line[];
 }
 export const EngineCtx = createContext<EngineEnv>(null as any);
 export const useEngine = () => useContext(EngineCtx);
@@ -103,8 +105,9 @@ export function useRounds(initial: Round[], opts: { successMs?: number; autoProm
       if (!o.silent) {
         const sayTok = o.token?.say ?? o.token?.text;
         narrator.stop();
-        if (sayTok && o.token?.kind !== 'picture') narrator.say([sayTok]).then(() => speakLine(PHRASES.success));
-        else speakLine(PHRASES.success);
+        const praise = env.success ?? PHRASES.success;
+        if (sayTok && o.token?.kind !== 'picture') narrator.say([sayTok]).then(() => speakLine(praise));
+        else speakLine(praise);
       }
       fx.flyStar(p.x, p.y, () => { sfx('star'); addStars(1); }, 250);
       if (!o.hold) { await sleep(opts.successMs ?? 1500); advance(); }

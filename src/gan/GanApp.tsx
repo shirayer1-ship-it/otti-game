@@ -9,7 +9,7 @@ import { ComponentType, useEffect, useMemo, useRef, useState, useSyncExternalSto
 import { Stage } from '../game/Stage';
 import { FxCanvas, fx } from '../animations/fx';
 import { installUnlock } from '../audio/engine';
-import { loadManifest, narrator } from '../audio/narrator';
+import { loadManifest, narrator, hasClip } from '../audio/narrator';
 import { requestMusic } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getState, setState, useProfile, createProfile, updateProfile } from '../progress/store';
@@ -18,7 +18,7 @@ import { Ambient } from '../animations/Ambient';
 import { AccessCodeModal } from '../access/AccessCodeModal';
 import { hasAccess } from '../access/access';
 import { MusicToggle, SpeechBubble, Img, Icon, speakLine, say } from '../components/ui';
-import { PHRASES } from '../content/phrases';
+import { PHRASES, type Line } from '../content/phrases';
 import { EngineCtx, EngineEnv } from '../minigames/core';
 import { ENGINES, ActIntro, ActDone } from '../scenes/StationScene';
 import { FinaleScene } from '../stations/Finales';
@@ -30,15 +30,41 @@ import { randInt } from '../utils/rng';
 
 export const GL = {
   welcome: 'לְאָן הוֹלְכִים הַיּוֹם?',
-  lettersHi: 'בָּרוּכִים הַבָּאִים לְגַן הָאוֹתִיּוֹת! לַחֲצוּ עַל הָאוֹת הַזּוֹהֶרֶת.',
-  numbersHi: 'בָּרוּכִים הַבָּאִים לְגַן הַמִּסְפָּרִים! לַחֲצוּ עַל הַמִּסְפָּר הַזּוֹהֵר.',
+  lettersTour: [
+    'בָּרוּכִים הַבָּאִים לְגַן הָאוֹתִיּוֹת!',
+    'בַּשְּׁבִיל הַזֶּה גָּרוֹת 22 אוֹתִיּוֹת, מֵ-א וְעַד ת. נַכִּיר אוֹתָן אַחַת אַחַת, לְפִי הַסֵּדֶר.',
+    'הָאוֹת הַזּוֹהֶרֶת מְחַכָּה לָנוּ. לַחֲצוּ עָלֶיהָ כְּדֵי לְהִתְקַדֵּם בַּשְּׁבִיל!',
+    'בָּעִגּוּל גָּרוֹת הָאוֹתִיּוֹת הַסּוֹפִיּוֹת, וּבְסוֹף הַשְּׁבִיל מְחַכֶּה לָנוּ בֵּית הָאוֹתִיּוֹת הַקָּסוּם!',
+  ],
+  lettersAgain: 'לַחֲצוּ עַל הָאוֹת הַזּוֹהֶרֶת, וְנַמְשִׁיךְ בַּשְּׁבִיל!',
+  numbersTour: [
+    'בָּרוּכִים הַבָּאִים לְגַן הַמִּסְפָּרִים!',
+    'בַּשְּׁבִיל הַזֶּה מְחַכִּים לָנוּ הַמִּסְפָּרִים מֵאַחַת וְעַד עֶשְׂרִים. נַכִּיר כָּל מִסְפָּר וְנִסְפֹּר יַחַד.',
+    'הַמִּסְפָּר הַזּוֹהֵר מְחַכֶּה לָנוּ. לַחֲצוּ עָלָיו כְּדֵי לְהִתְקַדֵּם בַּשְּׁבִיל!',
+    'וּבְסוֹף הַשְּׁבִיל נְחַבֵּר וּנְחַסֵּר עַד עֶשֶׂר!',
+  ],
+  numbersAgain: 'לַחֲצוּ עַל הַמִּסְפָּר הַזּוֹהֵר, וְנַמְשִׁיךְ לִסְפֹּר!',
+  visitLetter: 'בָּאנוּ לְבַקֵּר אֶת הָאוֹת',
+  hubFirst: 'יֵשׁ כָּאן כַּמָּה מִשְׂחָקִים. מַתְחִילִים בַּמִּשְׂחָק הַזּוֹהֵר, וְעַל כָּל מִשְׂחָק מְקַבְּלִים כּוֹכָב!',
   locked: 'זֶה עוֹד סָגוּר. מְבֻגָּר יִפְתַּח אֶת זֶה בְּקָרוֹב!',
   hub: 'בַּחֲרוּ מִשְׂחָק. הַמִּשְׂחָק הַזּוֹהֵר מְחַכֶּה לָכֶם!',
   stationDone: 'כָּל הַכָּבוֹד! סִיַּמְתֶּם אֶת כָּל הַמִּשְׂחָקִים כָּאן!',
   world1: 'בֵּית הָאוֹתִיּוֹת הַקָּסוּם',
   math: 'חִבּוּר וְחִסּוּר',
   finale: 'מְשִׂימַת הַסִּיּוּם',
+  actDone: ['כָּל הַכָּבוֹד! סִיַּמְתֶּם אֶת הַמִּשְׂחָק!', 'יֵשׁ! הִצְלַחְתֶּם! קִבַּלְתֶּם כּוֹכָבִים!', 'וָואוּ, אֵיזֶה יֹפִי שֶׁל מִשְׂחָק!'],
+  actNext: 'לַחֲצוּ עַל "הַלְאָה", וּמִשְׂחָק חָדָשׁ מְחַכֶּה לָכֶם!',
+  medal: 'סִיַּמְתֶּם אֶת כָּל הַמִּשְׂחָקִים בַּתַּחֲנָה, וְקִבַּלְתֶּם מֶדַלְיָה!',
+  medalNext: 'לַחֲצוּ עַל הַכַּפְתּוֹר, וְנַמְשִׁיךְ בַּשְּׁבִיל לַתַּחֲנָה הַבָּאָה!',
 };
+
+// Praise in the numbers garden: no "you read it" lines; recorded neutral lines + "זיהית" lines.
+const NUM_SUCCESS: Line[] = [
+  'יש! הצלחנו!', 'וואו! מדהים!', 'בול! בדיוק ככה!', 'הידד! עוד כוכב!', 'נכון מאוד!', 'יופי טופי!', 'כל הכבוד!', 'מושלם!', 'העין שלי מנצנצת משמחה!',
+  { m: 'זִיהִיתָ נָכוֹן!', f: 'זִיהִית נָכוֹן!' },
+  { m: 'אַתָּה מַכִּיר אֶת הַמִּסְפָּרִים!', f: 'אַתְּ מַכִּירָה אֶת הַמִּסְפָּרִים!' },
+  'סָפַרְנוּ בְּדִיּוּק!',
+];
 
 // ------------------------------------------------------------------ navigation
 type Screen = { s: 'splash' } | { s: 'intro' } | { s: 'home' } | { s: 'letters' } | { s: 'numbers' } | { s: 'station'; key: string } | { s: 'teacher' };
@@ -245,12 +271,58 @@ function GanIntro() {
 }
 
 // ------------------------------------------------------------------ home
+// The first time the home screen opens (right after Otti's intro), Otti explains the two gardens and
+// lights up each one while he talks about it. Later visits just ask "where to today?".
+const HOME_TOUR: { line: string; focus: 'letters' | 'numbers' | null }[] = [
+  { line: 'בַּגַּן שֶׁלִּי יֵשׁ שְׁנֵי גַּנִּים קְסוּמִים!', focus: null },
+  { line: 'בְּגַן הָאוֹתִיּוֹת נַכִּיר אֶת כָּל הָאוֹתִיּוֹת מֵ-א עַד ת. נִשְׁמַע אוֹתָן, נִכְתֹּב אוֹתָן בָּאֶצְבַּע וּנְשַׂחֵק בִּצְלִילִים.', focus: 'letters' },
+  { line: 'בְּגַן הַמִּסְפָּרִים נִסְפֹּר מִ-1 עַד 20, וּבַסּוֹף גַּם נְחַבֵּר וּנְחַסֵּר!', focus: 'numbers' },
+  { line: 'אָז לְאָן יוֹצְאִים לְהַרְפַּתְקָה הַיּוֹם? לַחֲצוּ עַל הַגַּן שֶׁבְּחַרְתֶּם!', focus: null },
+];
+let toured = false;
+/** Says lines one after another. A line with no recording yet stays in the bubble long enough to read. */
+async function sayLines(lines: (string | string[])[], cancelled: () => boolean, onLine?: (i: number) => void) {
+  for (let i = 0; i < lines.length; i++) {
+    if (cancelled()) return;
+    onLine?.(i);
+    const parts = Array.isArray(lines[i]) ? (lines[i] as string[]) : [lines[i] as string];
+    const t0 = Date.now();
+    await narrator.say(parts);
+    const len = parts.join(' ').length;
+    const left = 1200 + len * 45 - (Date.now() - t0);
+    if (!cancelled() && left > 0 && !parts.every(hasClip)) await new Promise((r) => setTimeout(r, left));
+  }
+}
+const seenTour = new Set<string>();
+/** First visit in this session: the full explanation; later visits: one short reminder. */
+function useTour(id: string, first: string[], again: string) {
+  useEffect(() => {
+    let cancelled = false;
+    const t = setTimeout(() => {
+      if (seenTour.has(id)) { say(again); return; }
+      seenTour.add(id);
+      sayLines(first, () => cancelled);
+    }, 700);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, []);
+}
 function Home() {
   const [mood, playMood] = useOttiMood('wave');
-  useEffect(() => { requestMusic('intro'); const t = setTimeout(() => say(GL.welcome), 800); return () => clearTimeout(t); }, []);
+  const [focus, setFocus] = useState<'letters' | 'numbers' | null>(null);
+  useEffect(() => {
+    requestMusic('intro');
+    let cancelled = false;
+    const t = setTimeout(async () => {
+      if (toured) { say(GL.welcome); return; }
+      toured = true;
+      await sayLines(HOME_TOUR.map((x) => x.line), () => cancelled, (i) => { setFocus(HOME_TOUR[i].focus); if (HOME_TOUR[i].focus) playMood('point', 2500); });
+      if (!cancelled) setFocus(null);
+    }, 800);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, []);
   const Gate = ({ x, img, title, sub, color, to, a, b }: { x: number; img: string; title: string; sub: string; color: 'orange' | 'teal'; to: 'letters' | 'numbers'; a: [string, string]; b: [string, string] }) => (
-    <motion.button aria-label={title} onClick={() => { sfx('whoosh'); ganGo({ s: to }); }} whileHover={{ scale: 1.04, y: -6 }} whileTap={{ scale: 0.97 }}
-      initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 120, damping: 14, delay: to === 'letters' ? 0.2 : 0.35 }}
+    <motion.button key={to} aria-label={title} onClick={() => { toured = true; sfx('whoosh'); ganGo({ s: to }); }} whileHover={{ scale: 1.04, y: -6 }} whileTap={{ scale: 0.97 }}
+      initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: focus && focus !== to ? 0.45 : 1, scale: focus === to ? 1.08 : 1 }} transition={{ type: 'spring', stiffness: 120, damping: 14, delay: to === 'letters' ? 0.2 : 0.35, opacity: { duration: 0.4 }, scale: { type: 'spring', stiffness: 200, damping: 14 } }}
       style={{ position: 'absolute', left: x, top: 250, width: 520, height: 600, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>
       <motion.div className="pulse-glow" animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 2 + (to === 'letters' ? 0 : 0.4) }}
         style={{ position: 'absolute', left: 60, top: 0, width: 400, height: 320, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
@@ -275,12 +347,12 @@ function Home() {
         <Logo size={0.6} />
         <Wood style={{ fontSize: 40, transform: 'rotate(-2deg)' }}>הַגַּן שֶׁל אוֹתִי</Wood>
       </div>
-      <Gate x={930} img="assets/map/m1.webp" title="גַּן הָאוֹתִיּוֹת" sub="מֵ-א עַד ת" color="orange" to="letters" a={['א', '#8a3ffc']} b={['ב', '#ff5d9e']} />
-      <Gate x={150} img="assets/decor/d_balloons.webp" title="גַּן הַמִּסְפָּרִים" sub="מִ-1 עַד 20" color="teal" to="numbers" a={['1', '#2ccfc4']} b={['2', '#ff9f1c']} />
+      {Gate({ x: 930, img: 'assets/map/m1.webp', title: 'גַּן הָאוֹתִיּוֹת', sub: 'מֵ-א עַד ת', color: 'orange', to: 'letters', a: ['א', '#8a3ffc'], b: ['ב', '#ff5d9e'] })}
+      {Gate({ x: 150, img: 'assets/decor/d_balloons.webp', title: 'גַּן הַמִּסְפָּרִים', sub: 'מִ-1 עַד 20', color: 'teal', to: 'numbers', a: ['1', '#2ccfc4'], b: ['2', '#ff9f1c'] })}
       <motion.div initial={{ y: 400 }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 80, damping: 12, delay: 0.3 }} style={{ position: 'absolute', left: 650, top: 470 }}>
         <Otti size={300} mood={mood} onClick={() => { sfx('giggle'); playMood('laugh', 1500); speakLine(PHRASES.tickle); }} />
       </motion.div>
-      <SpeechBubble x={640} y={360} maxWidth={330} fontSize={30} />
+      <SpeechBubble x={560} y={330} maxWidth={480} fontSize={28} />
       <button aria-label="אזור המבוגרים" onClick={() => ganGo({ s: 'teacher' })} className="round-btn small" style={{ position: 'absolute', right: 22, bottom: 20, zIndex: 20, opacity: 0.85 }}>{Icon.gear}</button>
       <div className="nq" style={{ position: 'absolute', right: 104, bottom: 38, fontSize: 20, fontWeight: 700, color: '#fff', textShadow: '0 2px 3px rgba(0,0,0,.6)' }}>אֵזוֹר הַמְּבֻגָּרִים</div>
     </div>
@@ -300,7 +372,8 @@ function LettersMap() {
   const keys = [...LETTER_LESSONS.map((l) => 'L:' + l.letter)];
   const allKeys = [...keys, ...FINAL_LESSONS.map((l) => 'F:' + l.letter), 'X:world1'];
   const next = nextOpen(d, allKeys);
-  useEffect(() => { requestMusic('map'); const t = setTimeout(() => say(GL.lettersHi), 700); return () => clearTimeout(t); }, []);
+  useEffect(() => { requestMusic('map'); }, []);
+  useTour('letters', GL.lettersTour, GL.lettersAgain);
   const pathPts: [number, number][] = [[1530, 190], ...LPTS.slice(0, 8), [300, 385], ...LPTS.slice(8, 15), [1470, 615], ...LPTS.slice(15), [W1.x + 40, W1.y - 30]];
   const cx = 170, cy = 440;
   const w1State = stateOf(d, 'X:world1', next);
@@ -352,7 +425,8 @@ function NumbersMap() {
   const [mood, playMood] = useOttiMood('idle');
   const keys = [...Array.from({ length: 20 }, (_, i) => 'N:' + (i + 1)), 'X:math'];
   const next = nextOpen(d, keys);
-  useEffect(() => { requestMusic('map'); const t = setTimeout(() => say(GL.numbersHi), 700); return () => clearTimeout(t); }, []);
+  useEffect(() => { requestMusic('map'); }, []);
+  useTour('numbers', GL.numbersTour, GL.numbersAgain);
   const pathPts: [number, number][] = [[1530, 240], ...NPTS.slice(0, 10), [200, 460], ...NPTS.slice(10), [1520, 690], [MATH.x, MATH.y - 40]];
   const mState = stateOf(d, 'X:math', next);
   return (
@@ -417,7 +491,16 @@ function GanStationScene({ def }: { def: GanStationDef }) {
   const nextIdx = def.acts.findIndex((a) => !done.includes(a.id));
   const allIds = def.acts.map((a) => a.id);
   useEffect(() => { requestMusic(isWorld1 ? 'letters' : def.garden === 'numbers' ? 'space' : 'letters'); }, []);
-  useEffect(() => { if (phase === 'hub') { const t = setTimeout(() => say(done.length === 0 ? GL.hub : nextIdx >= 0 ? GL.hub : GL.stationDone), 600); return () => clearTimeout(t); } }, [phase]);
+  useEffect(() => {
+    if (phase !== 'hub') return;
+    let cancelled = false;
+    const t = setTimeout(() => {
+      if (done.length > 0) { say(nextIdx >= 0 ? GL.hub : GL.stationDone); return; }
+      const lines: (string | string[])[] = def.kind === 'letter' || def.kind === 'final' ? [[GL.visitLetter, def.title]] : [];
+      sayLines([...lines, GL.hubFirst], () => cancelled);
+    }, 600);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [phase]);
   const record = (id: string) => {
     if (markActivity(def.key, id, allIds)) { setPhase('celebrate'); return true; }
     return false;
@@ -427,7 +510,7 @@ function GanStationScene({ def }: { def: GanStationDef }) {
     setPhase(a.id === WORLD1_FINALE.id ? 'finale' : 'actintro');
   };
   const env: EngineEnv | null = useMemo(() => act && ({
-    act, station, otti: playMood,
+    act, station, otti: playMood, success: def.garden === 'numbers' ? NUM_SUCCESS : undefined,
     finish: ({ rounds, firstTry }) => {
       const ratio = rounds ? firstTry / rounds : 1;
       setStars(ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1);
@@ -481,13 +564,15 @@ function GanStationScene({ def }: { def: GanStationDef }) {
             <FinaleScene station={WORLD1} onDone={() => { if (!record(WORLD1_FINALE.id)) { setAct(null); setPhase('hub'); } }} />
           </motion.div>
         )}
-        {phase === 'actdone' && <ActDone key="ad" stars={stars} onNext={() => { setAct(null); setPhase('hub'); }} onAgain={() => { setRunKey((k) => k + 1); setPhase('activity'); }} />}
+        {phase === 'actdone' && <ActDone key="ad" stars={stars} lines={[GL.actDone[Math.floor(Math.random() * GL.actDone.length)], GL.actNext]} onNext={() => { setAct(null); setPhase('hub'); }} onAgain={() => { setRunKey((k) => k + 1); setPhase('activity'); }} />}
         {phase === 'celebrate' && <Celebrate key="cel" label={bigLabel || def.title} onDone={back} />}
       </AnimatePresence>
       {phase === 'activity' && act && !['jump', 'maze', 'command', 'story'].includes(act.engine) && (
         <div style={{ position: 'absolute', left: -6, bottom: -16, zIndex: 15 }}><Otti size={230} mood={mood} onClick={() => { sfx('giggle'); playMood('laugh', 1200); }} /></div>
       )}
       {phase === 'activity' && <SpeechBubble x={14} y={668} maxWidth={250} fontSize={23} />}
+      {phase === 'actdone' && <div style={{ position: 'absolute', inset: 0, zIndex: 45, pointerEvents: 'none' }}><SpeechBubble x={300} y={880} maxWidth={560} fontSize={28} /></div>}
+      {phase === 'celebrate' && <div style={{ position: 'absolute', inset: 0, zIndex: 45, pointerEvents: 'none' }}><SpeechBubble x={1570} y={780} side="right" maxWidth={440} fontSize={28} /></div>}
       {phase !== 'celebrate' && (
         <div style={{ position: 'absolute', left: 20, top: 18, zIndex: 30 }}>
           <button aria-label={phase === 'hub' ? 'חזרה למפה' : 'חזרה לתחנה'} className="round-btn orange small" onClick={() => { narrator.stop(); if (phase === 'hub') back(); else { setAct(null); setPhase('hub'); } }}>{phase === 'hub' ? Icon.home : Icon.back}</button>
@@ -498,14 +583,14 @@ function GanStationScene({ def }: { def: GanStationDef }) {
 }
 
 function Celebrate({ label, onDone }: { label: string; onDone: () => void }) {
-  useEffect(() => { sfx('bigSuccess'); fx.fireworks(6); fx.confettiRain(3); narrator.say(GL.stationDone); }, []);
+  useEffect(() => { sfx('bigSuccess'); fx.fireworks(6); fx.confettiRain(3); let c = false; sayLines([GL.medal, GL.medalNext], () => c); return () => { c = true; }; }, []);
   return (
     <motion.div className="layer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ background: 'radial-gradient(circle at 50% 40%, rgba(255,230,140,.5), rgba(40,10,80,.8))', zIndex: 40 }}>
       <div className="spin-slow" style={{ position: 'absolute', left: 500, top: 0, width: 600, height: 600, borderRadius: '50%', background: 'conic-gradient(from 0deg, rgba(255,230,120,0), rgba(255,230,120,.5), rgba(255,230,120,0), rgba(255,230,120,.5), rgba(255,230,120,0), rgba(255,230,120,.5), rgba(255,230,120,0))' }} />
       <motion.img src="assets/props/medal.webp" alt="" initial={{ y: -600, rotate: -30 }} animate={{ y: 0, rotate: [0, -8, 8, 0] }} transition={{ type: 'spring', stiffness: 80, damping: 10 }} style={{ position: 'absolute', left: 670, top: 40, width: 260, filter: 'drop-shadow(0 0 40px rgba(255,220,100,.9))' }} />
       <div className="outline-text nq" style={{ position: 'absolute', top: 440, left: 0, right: 0, textAlign: 'center', fontSize: 80, fontWeight: 700 }}>{label}</div>
       <div className="outline-text nq" style={{ position: 'absolute', top: 560, left: 0, right: 0, textAlign: 'center', fontSize: 48, fontWeight: 700 }}>כָּל הַכָּבוֹד!</div>
-      <motion.button initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.6 }} className="btn3d green nq" style={{ position: 'absolute', bottom: 60, left: '50%', translate: '-50% 0', fontSize: 40 }} onClick={() => { narrator.stop(); onDone(); }}>לַמַּפָּה</motion.button>
+      <motion.button initial={{ scale: 0 }} animate={{ scale: [1, 1.08, 1] }} transition={{ delay: 1.6, scale: { delay: 1.6, repeat: Infinity, duration: 1.4 } }} className="btn3d green nq pulse-glow" style={{ position: 'absolute', bottom: 60, left: '50%', translate: '-50% 0', fontSize: 40 }} onClick={() => { narrator.stop(); onDone(); }}>מַמְשִׁיכִים בַּשְּׁבִיל!</motion.button>
       <div style={{ position: 'absolute', left: 40, bottom: -10 }}><Otti size={300} mood="dance" /></div>
     </motion.div>
   );
