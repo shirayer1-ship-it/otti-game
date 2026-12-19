@@ -13,7 +13,10 @@ import { loadManifest, narrator } from '../audio/narrator';
 import { requestMusic } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getState, setState, useProfile, createProfile, updateProfile } from '../progress/store';
-import { Otti, useOttiMood } from '../characters/Otti';
+import { Otti, OttiMood, useOttiMood } from '../characters/Otti';
+import { Ambient } from '../animations/Ambient';
+import { AccessCodeModal } from '../access/AccessCodeModal';
+import { hasAccess } from '../access/access';
 import { MusicToggle, SpeechBubble, Img, Icon, speakLine, say } from '../components/ui';
 import { PHRASES } from '../content/phrases';
 import { EngineCtx, EngineEnv } from '../minigames/core';
@@ -29,7 +32,7 @@ export const GL = {
   welcome: 'לְאָן הוֹלְכִים הַיּוֹם?',
   lettersHi: 'בָּרוּכִים הַבָּאִים לְגַן הָאוֹתִיּוֹת! לַחֲצוּ עַל הָאוֹת הַזּוֹהֶרֶת.',
   numbersHi: 'בָּרוּכִים הַבָּאִים לְגַן הַמִּסְפָּרִים! לַחֲצוּ עַל הַמִּסְפָּר הַזּוֹהֵר.',
-  locked: 'זֶה עוֹד סָגוּר. הַגַּנֶּנֶת תִּפְתַּח אֶת זֶה בְּקָרוֹב!',
+  locked: 'זֶה עוֹד סָגוּר. מְבֻגָּר יִפְתַּח אֶת זֶה בְּקָרוֹב!',
   hub: 'בַּחֲרוּ מִשְׂחָק. הַמִּשְׂחָק הַזּוֹהֵר מְחַכֶּה לָכֶם!',
   stationDone: 'כָּל הַכָּבוֹד! סִיַּמְתֶּם אֶת כָּל הַמִּשְׂחָקִים כָּאן!',
   world1: 'בֵּית הָאוֹתִיּוֹת הַקָּסוּם',
@@ -38,8 +41,8 @@ export const GL = {
 };
 
 // ------------------------------------------------------------------ navigation
-type Screen = { s: 'home' } | { s: 'letters' } | { s: 'numbers' } | { s: 'station'; key: string } | { s: 'teacher' };
-let screen: Screen = { s: 'home' };
+type Screen = { s: 'splash' } | { s: 'intro' } | { s: 'home' } | { s: 'letters' } | { s: 'numbers' } | { s: 'station'; key: string } | { s: 'teacher' };
+let screen: Screen = { s: 'splash' };
 const nls = new Set<() => void>();
 export const ganGo = (s: Screen) => { narrator.stop(); screen = s; nls.forEach((l) => l()); };
 const useScreen = () => useSyncExternalStore((l) => { nls.add(l); return () => { nls.delete(l); }; }, () => screen);
@@ -72,6 +75,8 @@ export function GanApp() {
     <Stage backdrop={backdrop}>
       <AnimatePresence mode="wait">
         <motion.div key={key} className="layer" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.25 } }} transition={{ duration: 0.45 }}>
+          {sc.s === 'splash' && <GanSplash />}
+          {profile && sc.s === 'intro' && <GanIntro />}
           {profile && sc.s === 'home' && <Home />}
           {profile && sc.s === 'letters' && <LettersMap />}
           {profile && sc.s === 'numbers' && <NumbersMap />}
@@ -79,7 +84,7 @@ export function GanApp() {
           {sc.s === 'teacher' && <Teacher />}
         </motion.div>
       </AnimatePresence>
-      {sc.s !== 'teacher' && <MusicToggle />}
+      {sc.s !== 'teacher' && sc.s !== 'splash' && <MusicToggle />}
       <FxCanvas />
     </Stage>
   );
@@ -154,6 +159,91 @@ function enterStation(d: GanData, key: string, playMood?: (m: any, ms?: number) 
   sfx('magic'); ganGo({ s: 'station', key });
 }
 
+// ------------------------------------------------------------------ opening (like "מסע הקריאה שלי")
+// The first tap ("יוצאים לדרך!") also unlocks sound on tablets, so Otti's voice is heard from the start.
+// The whole kindergarten app needs an access code (the same codes as the reading journey; one entered
+// there is already remembered here, same site).
+function GanSplash() {
+  const [ask, setAsk] = useState(false);
+  useEffect(() => { fx.burst(800, 300, 'sparkle', 30); }, []);
+  const proceed = () => { fx.burst(800, 640, 'success'); setTimeout(() => ganGo({ s: 'intro' }), 350); };
+  const start = () => {
+    if (ask) return;
+    sfx('magic'); requestMusic('intro');
+    if (hasAccess()) proceed(); else setAsk(true);
+  };
+  return (
+    <div className="layer" onClick={start} style={{ cursor: 'pointer' }}>
+      <Img src="assets/bg/intro.webp" className="bg-img" />
+      <Ambient kind="fireflies" count={26} />
+      <div className="layer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 50 }}>
+        <Logo />
+        <motion.div initial={{ scale: 0, rotate: -6 }} animate={{ scale: 1, rotate: -2 }} transition={{ delay: 1.1, type: 'spring' }} className="wood title-plaque nq" style={{ padding: '10px 46px', fontSize: 46, marginTop: 6 }}>
+          הַגַּן שֶׁל אוֹתִי
+        </motion.div>
+      </div>
+      <motion.div initial={{ y: 500 }} animate={{ y: 0 }} transition={{ delay: 0.2, type: 'spring', stiffness: 80, damping: 11 }} style={{ position: 'absolute', left: 560, top: 380 }}>
+        <motion.div animate={{ y: [0, -24, 0], rotate: [-2, 3, -2] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
+          <Img src="assets/otti.webp" style={{ width: 380 }} />
+        </motion.div>
+      </motion.div>
+      <motion.button className="btn3d green nq" initial={{ scale: 0 }} animate={{ scale: [1, 1.08, 1] }} transition={{ delay: 1.6, scale: { repeat: Infinity, duration: 1.4, delay: 1.6 } }}
+        style={{ position: 'absolute', left: 1040, top: 660, fontSize: 56, padding: '22px 70px' }} onClick={(e) => { e.stopPropagation(); start(); }}>
+        יוֹצְאִים לַדֶּרֶךְ!
+      </motion.button>
+      <AnimatePresence>
+        {ask && (
+          <div onClick={(e) => e.stopPropagation()}>
+            <AccessCodeModal title="🔒 הַגַּן שֶׁל אוֹתִי" product="הגן של אותי"
+              text={<>כדי להיכנס לגן, מקלידים כאן את קוד הגישה.<br />מספיק פעם אחת בכל מכשיר.</>}
+              onClose={() => setAsk(false)} onUnlocked={() => { setAsk(false); setTimeout(proceed, 500); }} />
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// Otti introduces himself, with the recorded lines of the reading journey's opening
+// (audio key = the recorded text; the bubble shows it with niqqud).
+const INTRO_LINES: [string, string][] = [
+  [PHRASES.introFirst[0] as string, 'הַיי! שָׁלוֹם! קוֹרְאִים לִי אוֹתִי!'],
+  [PHRASES.introFirst[1] as string, 'אֲנִי יְצוּר קָטָן עִם עַיִן אַחַת גְּדוֹלָה, וַאֲנִי הֲכִי אוֹהֵב אוֹתִיּוֹת!'],
+  [PHRASES.introFirst[2] as string, 'יֵשׁ לִי מַסַּע קְרִיאָה עֲנָק, וַאֲנִי צָרִיךְ חָבֵר לַהַרְפַּתְקָה.'],
+];
+function GanIntro() {
+  const [mood, setMood] = useState<OttiMood>('jump');
+  const done = useRef(false);
+  const finish = () => { if (done.current) return; done.current = true; narrator.stop(); sfx('pop'); ganGo({ s: 'home' }); };
+  useEffect(() => {
+    requestMusic('intro');
+    let cancelled = false;
+    (async () => {
+      await new Promise((r) => setTimeout(r, 900));
+      if (cancelled) return;
+      setMood('wave');
+      for (const [audio, caption] of INTRO_LINES) {
+        if (cancelled) return;
+        await narrator.say(audio, { caption });
+        if (!cancelled) setMood('happy');
+      }
+      if (!cancelled) { await new Promise((r) => setTimeout(r, 600)); if (!cancelled) finish(); }
+    })();
+    return () => { cancelled = true; narrator.stop(); };
+  }, []);
+  return (
+    <div className="layer">
+      <Img src="assets/bg/intro.webp" className="bg-img" />
+      <Ambient kind="fireflies" count={22} />
+      <motion.div initial={{ y: 600, rotate: -30 }} animate={{ y: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 70, damping: 10 }} style={{ position: 'absolute', left: 90, top: 330 }}>
+        <Otti size={380} mood={mood} onClick={() => { sfx('giggle'); setMood('laugh'); setTimeout(() => setMood('happy'), 1500); }} />
+      </motion.div>
+      <SpeechBubble x={360} y={340} maxWidth={700} fontSize={36} />
+      <button className="btn3d white nq" style={{ position: 'absolute', right: 40, bottom: 40, fontSize: 28 }} onClick={finish}>דַּלְּגוּ</button>
+    </div>
+  );
+}
+
 // ------------------------------------------------------------------ home
 function Home() {
   const [mood, playMood] = useOttiMood('wave');
@@ -191,8 +281,8 @@ function Home() {
         <Otti size={300} mood={mood} onClick={() => { sfx('giggle'); playMood('laugh', 1500); speakLine(PHRASES.tickle); }} />
       </motion.div>
       <SpeechBubble x={640} y={360} maxWidth={330} fontSize={30} />
-      <button aria-label="אזור הגננת" onClick={() => ganGo({ s: 'teacher' })} className="round-btn small" style={{ position: 'absolute', right: 22, bottom: 20, zIndex: 20, opacity: 0.85 }}>{Icon.gear}</button>
-      <div className="nq" style={{ position: 'absolute', right: 104, bottom: 38, fontSize: 20, fontWeight: 700, color: '#fff', textShadow: '0 2px 3px rgba(0,0,0,.6)' }}>אֵזוֹר הַגַּנֶּנֶת</div>
+      <button aria-label="אזור המבוגרים" onClick={() => ganGo({ s: 'teacher' })} className="round-btn small" style={{ position: 'absolute', right: 22, bottom: 20, zIndex: 20, opacity: 0.85 }}>{Icon.gear}</button>
+      <div className="nq" style={{ position: 'absolute', right: 104, bottom: 38, fontSize: 20, fontWeight: 700, color: '#fff', textShadow: '0 2px 3px rgba(0,0,0,.6)' }}>אֵזוֹר הַמְּבֻגָּרִים</div>
     </div>
   );
 }
@@ -432,7 +522,7 @@ function TeacherGate({ onPass }: { onPass: () => void }) {
   return (
     <div className="layer parents" style={{ background: 'linear-gradient(160deg,#2a1752,#4b2a8a)', display: 'grid', placeItems: 'center', color: '#fff' }}>
       <div style={{ textAlign: 'center' }}>
-        <h1 style={{ fontSize: 48, margin: 0 }}>אזור הגננת</h1>
+        <h1 style={{ fontSize: 48, margin: 0 }}>אזור המבוגרים</h1>
         <p style={{ fontSize: 26, opacity: 0.9 }}>כדי להיכנס, פתרו את התרגיל:</p>
         <div style={{ fontSize: 80, fontWeight: 700, direction: 'ltr', margin: 20 }}>{q.a} × {q.b} = ?</div>
         <div style={{ display: 'flex', gap: 20, justifyContent: 'center' }}>
@@ -477,7 +567,7 @@ function TeacherPanel() {
   return (
     <div className="layer parents" style={{ background: '#f6f3fb', display: 'flex', flexDirection: 'column' }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '14px 30px', background: 'linear-gradient(90deg,#5b1fb0,#8a3ffc)', color: '#fff' }}>
-        <h1 style={{ margin: 0, fontSize: 36 }}>אזור הגננת</h1>
+        <h1 style={{ margin: 0, fontSize: 36 }}>אזור המבוגרים</h1>
         <span style={{ fontSize: 20, opacity: 0.9 }}>לחיצה על אות או מספר פותחת או סוגרת אותם לילדים. ירוק = פתוח, ★ = הושלם.</span>
         <div style={{ flex: 1 }} />
         <button className="btn3d orange" style={{ fontSize: 24, padding: '8px 24px' }} onClick={() => ganGo({ s: 'home' })}>חזרה לגן</button>

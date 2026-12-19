@@ -134,8 +134,13 @@ const captionsOnly: NarrationProvider = {
 
 export const providers = { recorded, browser, captionsOnly };
 
+// "הגן של אותי" speaks only in the recorded voice: a line that is not recorded yet shows its bubble
+// silently instead of switching to the device's robot voice.
+const GAN = (import.meta as any).env?.VITE_APP === 'gan';
+
 function chain(): NarrationProvider[] {
   const s = getState().settings;
+  if (GAN) return s.voice && s.voiceProvider !== 'off' ? [recorded, captionsOnly] : [captionsOnly];
   if (!s.voice || s.voiceProvider === 'off') return [captionsOnly];
   if (s.voiceProvider === 'recorded') return [recorded, captionsOnly];
   if (s.voiceProvider === 'browser') return [browser, recorded, captionsOnly];
