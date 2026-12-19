@@ -3,13 +3,24 @@
  * Station keys: L:<letter id>, F:<final id>, X:world1, N:<1..20>, X:math
  */
 import { useSyncExternalStore } from 'react';
+import { LETTERS } from '../content/letters';
 
-export interface GanData { open: string[]; done: Record<string, string[]>; finished: string[] }
+export interface GanData { open: string[]; done: Record<string, string[]>; finished: string[]; v?: number }
 const KEY = 'otti-gan-progress-v1';
-const DEFAULT: GanData = { open: ['L:alef', 'N:1'], done: {}, finished: [] };
+/** For now every letter (and final form) starts open (shira, 2026-12-19); the adults' area can still close them. */
+const ALL_LETTERS = LETTERS.map((l) => (l.final ? 'F:' : 'L:') + l.id);
+const V = 2;
+const DEFAULT: GanData = { open: [...ALL_LETTERS, 'N:1'], done: {}, finished: [], v: V };
 
 function load(): GanData {
-  try { const raw = localStorage.getItem(KEY); if (raw) return { ...DEFAULT, ...JSON.parse(raw) }; } catch { /* ignore */ }
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const d: GanData = { ...DEFAULT, ...JSON.parse(raw) };
+      if ((d.v ?? 1) < V) { d.open = [...new Set([...d.open, ...ALL_LETTERS])]; d.v = V; } // once: open all letters on devices that already played
+      return d;
+    }
+  } catch { /* ignore */ }
   return structuredClone(DEFAULT);
 }
 let data = load();
