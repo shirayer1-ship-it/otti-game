@@ -13,6 +13,8 @@ const ganHtml = {
       .replace(/(<meta name="description" content=")[^"]*/, '$1משחק לגילאי גן: גן האותיות מ-א עד ת וגן המספרים מ-1 עד 20, עם אותי.')
       .replace(/(<meta property="og:title" content=")[^"]*/, '$1הגן של אותי')
       .replace(/(<meta property="og:url" content=")[^"]*/, '$1https://shirayer1-ship-it.github.io/otti-game/gan/')
+      .replace(/https:\/\/shirayer1-ship-it\.github\.io\/otti-game\/og-image\.jpg/g, 'https://shirayer1-ship-it.github.io/otti-game/gan/og-gan.jpg')
+      .replace(/(<meta property="og:image:alt" content=")[^"]*/, '$1אותי בחדר משחקים צבעוני, עם קוביות של אותיות ומספרים')
       .replace(/(<meta name="claude:search" content=")[^"]*/g, '$1A kindergarten game in Hebrew with a friendly one-eyed guide: a letters garden from alef to tav and a numbers garden from 1 to 20.')
       .replace(/(<meta property="og:description" content=")[^"]*/, '$1משחק לגילאי גן: גן האותיות מ-א עד ת וגן המספרים מ-1 עד 20, עם אותי.');
   },
