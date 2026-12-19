@@ -10,6 +10,7 @@ import { VOWELS } from './niqqud';
 import { INSTR } from '../learning/generators';
 import { STATIONS } from '../stations/stations';
 import { LESSONS, K } from '../kinder/lessons';
+import { LETTER_AIDS, aidLines } from '../kinder/letterAids';
 import { NUM_NAMES, GAN_WORDS } from '../gan/content';
 
 export interface NarrationItem { text: string; kind: string }
@@ -31,6 +32,7 @@ export function allNarration(): NarrationItem[] {
     l.mnemonic.story.forEach((t) => add(t, 'kinder')); add(l.mnemonic.yum, 'kinder'); add(l.mnemonic.closing, 'kinder');
     add(`${K.notThis}-${l.sound}`, 'kinder');
   });
+  Object.values(LETTER_AIDS).forEach((a) => aidLines(a).forEach((t) => add(t, 'kinder')));
   NUM_NAMES.forEach((t) => add(t, 'number'));
   GAN_WORDS.forEach((w) => add(w.text, 'word'));
   Object.values(VOWELS).forEach((v) => add(v.name, 'vowel'));

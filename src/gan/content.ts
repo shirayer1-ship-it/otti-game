@@ -12,6 +12,7 @@ import { STATIONS } from '../stations/stations';
 import type { Round, Token } from '../game/types';
 import * as G from '../learning/generators';
 import { LESSONS, LetterLesson, K } from '../kinder/lessons';
+import { LETTER_AIDS } from '../kinder/letterAids';
 import { sample, shuffle, pick, randInt } from '../utils/rng';
 
 // ------------------------------------------------------------------ sounds
@@ -62,6 +63,13 @@ function baseWordsFor(l: Letter): Word[] {
 export interface GanLesson extends LetterLesson { char: string; name: string; final?: boolean; endWords?: string[] }
 
 const MEM = LESSONS.mem;
+/** The letter's memory aid (letterAids.ts); `yum` stays the generic praise used by the feeding games. */
+function aidMnemonic(id: string): LetterLesson['mnemonic'] {
+  const a = LETTER_AIDS[id];
+  return a ? { name: a.name, story: a.story, yum: K.yumGeneric, foods: [], closing: a.closing } : { name: '', story: [], yum: K.yumGeneric, foods: [], closing: '' };
+}
+/** Icon for the memory-aid activity: the letter's character. */
+const aidIcon = (id: string) => (LETTER_AIDS[id] ? `assets/aids/a_${id}.webp` : W('strawberry'));
 export const LETTER_LESSONS: GanLesson[] = BASE_LETTERS.map((l) => {
   if (l.id === 'mem') return { ...MEM, char: l.char, name: l.name };
   const ws = wordsFor(l);
@@ -71,13 +79,13 @@ export const LETTER_LESSONS: GanLesson[] = BASE_LETTERS.map((l) => {
     letter: l.id, char: l.char, name: l.name, sound: SOUND[l.id] ?? l.name,
     words: ws.map((w) => w.id),
     others: sample(others, 14).map((w) => w.id),
-    mnemonic: { name: '', story: [], yum: K.yumGeneric, foods: [], closing: '' },
+    mnemonic: aidMnemonic(l.id),
   };
 });
 export const FINAL_LESSONS: GanLesson[] = FINAL_LETTERS.map((f) => ({
   letter: f.id, char: f.char, name: f.name, sound: '', final: true, words: [], others: [],
   endWords: illustrated.filter((w) => w.plain.endsWith(f.char) && SIMPLE(w)).slice(0, 3).map((w) => w.id),
-  mnemonic: { name: '', story: [], yum: K.yumGeneric, foods: [], closing: '' },
+  mnemonic: aidMnemonic(f.id),
 }));
 export const lessonById = (id: string) => [...LETTER_LESSONS, ...FINAL_LESSONS].find((l) => l.letter === id);
 export const hasMnemonic = (l: GanLesson) => l.mnemonic.story.length > 0;
@@ -117,7 +125,7 @@ export function letterActivities(l: GanLesson): ActivityDef[] {
   const acts: ActivityDef[] = [
     A({ id: `g-${l.letter}-meet`, engine: 'meet-letter', title: `מַכִּירִים אֶת ${l.name}`, icon: iconOf(l, 0), intro: K.newLetter, props: { lesson: l.letter }, pos: [0, 0] }),
   ];
-  if (hasMnemonic(l)) acts.push(A({ id: `g-${l.letter}-yum`, engine: 'mnemonic', title: l.mnemonic.name, icon: W('strawberry'), intro: K.secret, props: { lesson: l.letter }, pos: [0, 0] }));
+  if (hasMnemonic(l)) acts.push(A({ id: `g-${l.letter}-yum`, engine: 'mnemonic', title: l.mnemonic.name, icon: aidIcon(l.letter), intro: K.secret, props: { lesson: l.letter }, pos: [0, 0] }));
   acts.push(A({ id: `g-${l.letter}-trace`, engine: 'trace', title: `כּוֹתְבִים ${l.name}`, icon: W('pencil'), intro: K.traceIntro, rounds: () => Array.from({ length: 3 }, (_, i) => ({ id: 'tr' + i, prompt: [G.INSTR.traceLetter], target: G.letterToken(L), options: [G.letterToken(L)], skills: ['letter:' + l.letter] })), pos: [0, 0] }));
   if (canPlaySounds(l)) {
     acts.push(A({ id: `g-${l.letter}-first`, engine: 'starts-with', title: `מָה מַתְחִיל בְּ-${l.sound}?`, icon: iconOf(l, 1), intro: K.listenWell, props: { lesson: l.letter }, rounds: () => startsWith(l, Math.min(5, l.words.length)), pos: [0, 0] }));
