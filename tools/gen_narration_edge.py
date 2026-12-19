@@ -52,14 +52,23 @@ FIXES = {
     "בחרו": "bichru", "ובחרו": "u-vichru",
     # review list 7
     "חברו": "chabru", "תופי": "tupey", "הצמידו": "hatsmidu", "מראה": "mar'a", "ובנו": "וּבְנוּ",
-    "תפסו": "tifsu", "אתגר": "etgar", "קובוץ": "kubutz", "הקובוץ": "ha-kubutz", "והקובוץ": "ve-ha-kubutz",
+    "תפסו": "tifsu",  "קובוץ": "kubutz", "הקובוץ": "ha-kubutz", "והקובוץ": "ve-ha-kubutz",
     "דיג": "dayig", "מיינו": "maynu", "הניחו": "hanichu",
+    # review list 8 (stories and words; keys with niqqud match the voweled text exactly)
+    "במשפט": "ba-mishpat", "אתגר": "etgár", "לָמָּה": "láma", "גְּלִידָה": "glida", "הַבַּיְתָה": "habáyta",
+    "הֻלֶּדֶת": "hulédet", "הולדת": "hulédet", "חֻפְשָׁה": "chufsha", "יָשְׁנוּ": "yashnu", "הַפְתָּעָה": "hafta'á",
+    "שֶׁלֶג": "shéleg", "וְשֶׁלֶג": "ve-shéleg", "שלג": "shéleg", "אִישׁ": "ish", "הַגֶּשֶׁר": "hagésher", "הַמַּפְתֵּחַ": "hamaftéach",
+    "הַוָּרֹד": "havarod", "הַתֵּבָה": "hatevá", "לַחֲנוּת": "lechanut", "הַפִּיל": "hapil", "אוּפְּס": "oops",
+    "שְׁתַּיִם": "shtáim", "שֶׁבָּרַח": "shebarách", "בַּסִּפְרִיָּה": "basifriya", "מֵהַמַּדָּף": "mehamadáf",
+    "מִמֶּנּוּ": "mimeno", "בְּשֶׁקֶט": "beshéket", "אוֹפַנַּיִם": "ofanáim", "בַּמְּסִבָּה": "ba-mesiba",
 }
 FIXES = {norm(k): v for k, v in FIXES.items()}
 # Whole clips said wrong: original text -> the exact text the voice says right (from shira's review list).
 # A word alone often needs a period; a word inside a sentence gets niqqud on that word only, and a word
 # that stays wrong even then gets a Latin spelling (as the name "Oti" does).
 WHOLE = {
+    "מִי בָּא לַחֲנוּת?": "מִי בָּא לְחָנוּת?",
+    "מָה רָצָה הַפִּיל?": "מָה רָצָה hapíl?",
     "סֶגּוֹל": "סֶגּוֹל.",
     "חוֹלָם": "Cholam.", "חוֹלָם חָסֵר": "Cholam חָסֵר.",
     "יופי! עכשיו בחר דמות שתצא איתי למסע.": "יופי! עכשיו בְּחַר דמות שתצא איתי למסע.",
@@ -88,12 +97,15 @@ FIX_RE = re.compile(r"(?<![\u05B0-\u05EA\u05F3])(" + "|".join(map(re.escape, FIX
 def speech_text(t):
     t = norm(t)
     is_me = t in NOT_NAME
+    voweled = re.search("[\u05B0-\u05BC]", t)  # the game text itself has niqqud (stories, reading lines)
     t = WHOLE.get(t, t)
     if FIX_RE:
         t = FIX_RE.sub(lambda m: FIXES[m.group(1)], t)
     if is_me:
         return t
-    return NAME.sub(lambda m: (m.group(1) + "-" if m.group(1) else "") + "Oti", t)
+    # in voweled lines (stories, sentences) plain "Oti" came out with the wrong stress; "Óti" marks it
+    oti = "Óti" if voweled else "Oti"
+    return NAME.sub(lambda m: (m.group(1) + "-" if m.group(1) else "") + oti, t)
 
 
 AF = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,"
