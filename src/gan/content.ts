@@ -5,7 +5,8 @@
  *  - Numbers: one lesson per number 1–20, and a closing station of addition and subtraction up to 10.
  */
 import { BASE_LETTERS, FINAL_LETTERS, Letter, letterById } from '../content/letters';
-import { WORDS, Word } from '../content/words';
+import { WORDS, Word, parseWords, addExtraWords } from '../content/words';
+import ganWordsRaw from './data/words.txt?raw';
 import type { ActivityDef, StationDef } from '../stations/stations';
 import { STATIONS } from '../stations/stations';
 import type { Round, Token } from '../game/types';
@@ -35,12 +36,20 @@ const SOUND: Record<string, string> = {
   alef: 'אַ', bet: 'בְּ', gimel: 'גְּ', dalet: 'דְּ', he: 'הַ', vav: 'וַ', zayin: 'זַ', het: 'חַ', tet: 'טַ', yod: 'יַ',
   kaf: 'כְּ', lamed: 'לְ', mem: 'מְ', nun: 'נְ', samekh: 'סְ', ayin: 'עַ', pe: 'פַּ', tsadi: 'צְ', qof: 'קְ', resh: 'רַ', shin: 'שְׁ', tav: 'תְּ',
 };
-const illustrated = WORDS.filter((w) => w.image && w.category !== 'verbs' && !w.needsReview);
+/** Words added for the kindergarten only (shira's picks for ה, ו, ט): always used for their letter, before the others. */
+export const GAN_WORDS: Word[] = parseWords(ganWordsRaw);
+addExtraWords(GAN_WORDS);
+const illustrated = [...WORDS, ...GAN_WORDS].filter((w) => w.image && w.category !== 'verbs' && !w.needsReview);
 const SIMPLE = (w: Word) => w.syllables.length <= 3 && !w.text.includes(' ');
 
 /** Words that start with the letter's taught sound (e.g. בּ, not ב; שׁ, not שׂ). */
 function wordsFor(l: Letter): Word[] {
-  const ok = illustrated.filter((w) => w.plain[0] === l.char && SIMPLE(w));
+  const chosen = GAN_WORDS.filter((w) => w.plain[0] === l.char);
+  const rest = baseWordsFor(l).filter((w) => !chosen.includes(w));
+  return [...chosen, ...rest];
+}
+function baseWordsFor(l: Letter): Word[] {
+  const ok = illustrated.filter((w) => w.plain[0] === l.char && SIMPLE(w) && !GAN_WORDS.includes(w));
   const want = { bet: 'ב', kaf: 'k', pe: 'p', shin: 'sh' } as Record<string, string>; // the sound with dagesh / shin dot
   const pool = want[l.id] ? ok.filter((w) => firstSound(w) === want[l.id]) : ok;
   // vowel letters (א ע ה) are taught with the sound "אַ": keep words that start with that sound
