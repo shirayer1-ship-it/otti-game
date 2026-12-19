@@ -49,7 +49,10 @@ export function parseWords(src: string): Word[] {
 }
 
 export const WORDS: Word[] = parseWords(raw);
-export const wordById = (id: string) => WORDS.find((w) => w.id === id);
+/** Extra words a separate product adds for itself (e.g. "הגן של אותי"); never used by the reading journey's games. */
+const EXTRA_WORDS: Word[] = [];
+export function addExtraWords(ws: Word[]) { for (const w of ws) if (!WORDS.some((x) => x.id === w.id) && !EXTRA_WORDS.some((x) => x.id === w.id)) EXTRA_WORDS.push(w); }
+export const wordById = (id: string) => WORDS.find((w) => w.id === id) ?? EXTRA_WORDS.find((w) => w.id === id);
 export const wordByText = (t: string) => WORDS.find((w) => w.text === t);
 
 /** Words that can be read with the vowels learned up to (and including) `station`. */
