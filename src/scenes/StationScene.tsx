@@ -259,10 +259,11 @@ export function ActIntro({ act, def, onGo }: { act: ActivityDef; def: StationDef
 }
 
 // ---------------------------------------------------------------- activity completed
-export function ActDone({ stars, onNext, onAgain }: { stars: number; onNext: () => void; onAgain: () => void }) {
+/** `lines`: said instead of the default praise (the kindergarten app adds an invitation to go on). */
+export function ActDone({ stars, onNext, onAgain, lines }: { stars: number; onNext: () => void; onAgain: () => void; lines?: string[] }) {
   useEffect(() => {
     sfx('bigSuccess'); fx.confettiRain(2);
-    speakLine(PHRASES.activityDone);
+    if (lines) narrator.say(lines); else speakLine(PHRASES.activityDone);
     [0, 1, 2].slice(0, stars).forEach((k) => setTimeout(() => { sfx('star'); fx.burst(640 + k * 160, 380, 'star', 14); }, 600 + k * 450));
   }, []);
   return (
@@ -275,8 +276,8 @@ export function ActDone({ stars, onNext, onAgain }: { stars: number; onNext: () 
           ))}
         </div>
         <div style={{ display: 'flex', gap: 30, justifyContent: 'center' }}>
-          <button className="btn3d white" onClick={onAgain}>שוב!</button>
-          <button className="btn3d green" onClick={onNext}>הלאה</button>
+          <button className="btn3d white nq" onClick={onAgain}>שׁוּב!</button>
+          <motion.button className="btn3d green nq pulse-glow" animate={{ scale: [1, 1.08, 1] }} transition={{ delay: 1.8, repeat: Infinity, duration: 1.4 }} onClick={onNext}>הַלְאָה</motion.button>
         </div>
       </motion.div>
       <div style={{ position: 'absolute', left: 30, bottom: -10 }}><Otti size={280} mood="dance" /></div>

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { tryCode } from './access';
 import { sfx } from '../audio/sfx';
 import { fx } from '../animations/fx';
@@ -8,7 +8,8 @@ import { fx } from '../animations/fx';
 export const BUY_WHATSAPP = '';
 export const PRICE_TEXT = '';
 
-export function AccessCodeModal({ onClose, onUnlocked }: { onClose: () => void; onUnlocked: () => void }) {
+/** `title`/`text`/`product` let the kindergarten app ("הגן של אותי") reuse the same lock with its own wording. */
+export function AccessCodeModal({ onClose, onUnlocked, title = '🔒 המשך המסע', text, product = 'אותי – מסע הקריאה שלי' }: { onClose: () => void; onUnlocked: () => void; title?: string; text?: React.ReactNode; product?: string }) {
   const [code, setCode] = useState('');
   const [err, setErr] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -20,15 +21,15 @@ export function AccessCodeModal({ onClose, onUnlocked }: { onClose: () => void; 
     if (ok) { sfx('chest'); fx.burst(800, 400, 'success'); fx.confettiRain(1.5); onUnlocked(); }
     else { sfx('oops'); setErr(true); }
   };
-  const buyMsg = encodeURIComponent('היי, אשמח לקנות קוד גישה למשחק "אותי – מסע הקריאה שלי"');
+  const buyMsg = encodeURIComponent(`היי, אשמח לקנות קוד גישה למשחק "${product}"`);
   return (
     <motion.div className="layer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}
       style={{ background: 'rgba(30,10,60,.65)', display: 'grid', placeItems: 'center', zIndex: 60 }}>
       <motion.div initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: 'spring' }} onClick={(e) => e.stopPropagation()}
         dir="rtl" style={{ background: '#fff8ec', borderRadius: 36, border: '6px solid #fff', boxShadow: '0 16px 40px rgba(0,0,0,.35)', padding: '36px 56px', width: 820, textAlign: 'center', color: '#3a2466' }}>
-        <div style={{ fontSize: 52, fontWeight: 700 }}>🔒 המשך המסע</div>
+        <div style={{ fontSize: 52, fontWeight: 700 }}>{title}</div>
         <p style={{ fontSize: 28, margin: '14px 0 22px', lineHeight: 1.4 }}>
-          השלב הראשון פתוח לניסיון בחינם.<br />כדי לפתוח את כל 10 השלבים, מקלידים כאן את קוד הגישה.
+          {text ?? <>השלב הראשון פתוח לניסיון בחינם.<br />כדי לפתוח את כל 10 השלבים, מקלידים כאן את קוד הגישה.</>}
         </p>
         <input value={code} inputMode="numeric" autoComplete="off" placeholder="••••-••••" aria-label="קוד גישה"
           onChange={(e) => { setCode(e.target.value); setErr(false); }} onKeyDown={(e) => { if (e.key === 'Enter') submit(); }}
