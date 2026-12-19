@@ -1,0 +1,21 @@
+# מילים מאוירות שנוספו רק ל"הגן של אותי" (משחקי הצלילים של ה, ו, ט) – לפי הבחירה של שירה, 2026-12-19.
+# אותו פורמט כמו src/content/data/words.txt. הן לא מופיעות ב"מסע הקריאה שלי".
+# האיורים: public/assets/words/w_<id>.webp
+# ---------- ה ----------
+הַר | mountain | nature | *
+הֶ-גֶה | steering wheel | transport | *
+הֲ-דַס | myrtle | nature | *
+הַמְ-בּוּרְ-גֶּר | hamburger | food | *
+# ---------- ו ----------
+וִי-לוֹן | curtain | home | *
+וָ-רֹד | pink color | things | *
+וִי-רוּס | virus | things | *
+וָ-נִיל | vanilla | food | *
+וַפְל | waffle | food | *
+וֶ-רֶד | rose | nature | *
+# ---------- ט ----------
+טֵ-לֵ-וִיזְ-יָה | television | home | *
+טִיל | missile | transport | *
+טְרַקְ-טוֹר | tractor | transport | *
+טַ-וָּס | peacock | animals | *
+טוֹסְט | toast | food | *
