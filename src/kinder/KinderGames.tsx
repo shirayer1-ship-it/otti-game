@@ -21,6 +21,8 @@ import { fx } from '../animations/fx';
 import { shuffle, sample, rand } from '../utils/rng';
 import { MemMonster, LetterBuddy, MouthState } from './MemMonster';
 import { LESSONS, K, LetterLesson } from './lessons';
+import { LETTER_AIDS, LetterAid, AidMove } from './letterAids';
+import { LetterCreature } from './LetterCreature';
 import { lessonPictures } from './world0';
 import { lessonById, GanLesson } from '../gan/content';
 
@@ -186,6 +188,12 @@ export function MeetLetter() {
 
 // ================================================================ 2. MEMORY AID
 export function Mnemonic() {
+  const lesson = useLesson();
+  const aid = lesson.letter !== 'mem' ? LETTER_AIDS[lesson.letter] : undefined;
+  return aid ? <AidScene letter={lesson.letter} aid={aid} /> : <MemMnemonic />;
+}
+
+function MemMnemonic() {
   const env = useEngine();
   const lesson = useLesson();
   const m = lesson.mnemonic;
@@ -259,6 +267,195 @@ export function Mnemonic() {
             <Flyer key={f.id} id={f.id} x={x} y={y} size={210} mouthAt={mouthAt} onPointerDown={() => feed(f)}>
               <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 1.6 + i * 0.2 }}><PictureCard t={f} size={210} /></motion.div>
             </Flyer>
+          );
+        })}
+      </AnimatePresence>
+      {done && <NextButton onClick={() => env.finish({ rounds: 1, firstTry: 1 })} />}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- memory aid for every other letter
+const MOVES: Record<AidMove, Record<string, number[]>> = {
+  jump: { y: [0, -110, 0, -40, 0], scaleY: [1, 0.9, 1.05, 0.95, 1] },
+  bigjump: { y: [0, -220, 0, -60, 0], rotate: [0, -8, 0, 6, 0] },
+  kick: { rotate: [0, -14, 10, 0], x: [0, -20, 10, 0] },
+  drum: { y: [0, 14, 0, 14, 0], rotate: [0, 4, 0, 4, 0] },
+  giggle: { rotate: [0, -7, 7, -7, 7, -4, 0], scaleY: [1, 0.96, 1.03, 0.96, 1] },
+  flash: { scale: [1, 1.06, 1, 1.06, 1] },
+  buzz: { x: [0, -40, 30, -30, 20, 0], y: [0, -30, -10, -36, -12, 0] },
+  breathe: { scaleY: [1, 1.08, 1, 1.08, 1], scaleX: [1, 1.04, 1, 1.04, 1] },
+  sing: { scaleY: [1, 1.12, 1.02, 1.12, 1], y: [0, -20, 0, -20, 0] },
+  nod: { rotate: [0, 9, 0, 9, 0] },
+  wiggle: { skewX: [0, 10, -10, 8, -8, 0] },
+  look: { rotate: [0, -6, 6, -6, 0], x: [0, -14, 14, 0] },
+  puff: { scale: [1, 1.16, 0.94, 1] },
+  shake: { x: [0, -16, 16, -12, 12, -6, 0] },
+  dance: { rotate: [0, -10, 10, -10, 10, 0], y: [0, -40, 0, -40, 0] },
+  stretch: { scaleY: [1, 1.22, 1.22, 1], y: [0, 0, 0, 0] },
+  chew: { scaleY: [1, 0.94, 1.03, 0.94, 1] },
+};
+
+/** Drawn things to tap (when there is no fitting word picture). */
+function AidThing({ kind, size }: { kind: string; size: number }) {
+  const s = { width: size, height: size, filter: 'drop-shadow(0 8px 6px rgba(0,0,0,.25))' };
+  if (kind === '@bubble') return (
+    <svg viewBox="0 0 100 100" style={s}>
+      <defs><radialGradient id="aidBub" cx="35%" cy="30%" r="75%"><stop offset="0" stopColor="#fff" /><stop offset=".5" stopColor="#bfe9ff" stopOpacity=".55" /><stop offset="1" stopColor="#7fb8ff" stopOpacity=".8" /></radialGradient></defs>
+      <circle cx="50" cy="50" r="42" fill="url(#aidBub)" stroke="#fff" strokeWidth="3" />
+      <ellipse cx="36" cy="32" rx="10" ry="6" fill="#fff" opacity=".9" transform="rotate(-30 36 32)" />
+    </svg>
+  );
+  if (kind === '@drop') return (
+    <svg viewBox="0 0 100 100" style={s}>
+      <path d="M50 6 C66 34 80 50 80 66 A30 30 0 0 1 20 66 C20 50 34 34 50 6 Z" fill="#4fb4ff" stroke="#1f6fc0" strokeWidth="4" />
+      <ellipse cx="38" cy="62" rx="6" ry="11" fill="#fff" opacity=".7" />
+    </svg>
+  );
+  if (kind === '@note') return (
+    <svg viewBox="0 0 100 100" style={s}>
+      <path d="M40 74 L40 18 L80 10 L80 64" stroke="#7a3cf0" strokeWidth="8" fill="none" strokeLinejoin="round" />
+      <ellipse cx="30" cy="76" rx="14" ry="10" fill="#7a3cf0" transform="rotate(-20 30 76)" />
+      <ellipse cx="70" cy="66" rx="14" ry="10" fill="#7a3cf0" transform="rotate(-20 70 66)" />
+    </svg>
+  );
+  if (kind === '@seed') return (
+    <svg viewBox="0 0 100 100" style={s}>
+      {[[38, 40, -20], [60, 36, 25], [50, 58, 0], [30, 62, 30], [68, 60, -30]].map(([x, y, r], i) => (
+        <ellipse key={i} cx={x} cy={y} rx="9" ry="14" fill="#c8913f" stroke="#6b4414" strokeWidth="3" transform={`rotate(${r} ${x} ${y})`} />
+      ))}
+    </svg>
+  );
+  if (kind === '@leaf') return (
+    <svg viewBox="0 0 100 100" style={s}>
+      <path d="M50 50 L92 40 A44 40 0 1 1 86 30 Z" fill="#5cc24a" stroke="#2c7a1f" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M50 50 L20 40 M50 50 L30 74 M50 50 L66 82" stroke="#2c7a1f" strokeWidth="3" opacity=".6" />
+    </svg>
+  );
+  return null;
+}
+
+function AidScene({ letter, aid }: { letter: string; aid: LetterAid }) {
+  const env = useEngine();
+  const CRE = { x: 300, y: 210, s: 440 };
+  const face = { x: CRE.x + (CRE.s * aid.face.mouth[0]) / 100, y: CRE.y + (CRE.s * aid.face.mouth[1]) / 100 };
+  const tapSelf = aid.items.length === 0;
+  const stay = aid.itemFx === 'stay';
+  const goal = tapSelf || stay ? aid.taps ?? 3 : aid.items.length;
+  const things = useMemo(() => aid.items.map((k, i) => {
+    const pic = k.startsWith('@') ? null : lessonPictures([k])[0];
+    return { id: `${k}-${i}`, kind: k, pic };
+  }), []);
+  const [line, setLine] = useState(-1);
+  const [ready, setReady] = useState(false);
+  const [used, setUsed] = useState<string[]>([]);
+  const [count, setCount] = useState(0);
+  const [beat, setBeat] = useState(0);
+  const [talking, setTalking] = useState(false);
+  const [done, setDone] = useState(false);
+  const busy = useRef(false);
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    (async () => {
+      await sleep(600);
+      for (let i = 0; i < aid.story.length && alive.current; i++) {
+        setLine(i);
+        if (i === aid.story.length - 2) { setTalking(true); setBeat((b) => b + 1); }
+        await narrator.say(aid.story[i]);
+        setTalking(false);
+        await sleep(300);
+      }
+      if (alive.current) setReady(true);
+    })();
+    return () => { alive.current = false; };
+  }, []);
+
+  const act = (x: number, y: number) => {
+    if (!ready || done || busy.current) return false;
+    busy.current = true;
+    setTimeout(() => { busy.current = false; }, 900);
+    const n = count + 1;
+    setCount(n);
+    setBeat((b) => b + 1);
+    setTalking(true);
+    setTimeout(() => setTalking(false), 1100);
+    fx.burst(x, y, 'sparkle', 12);
+    sfx(aid.move === 'jump' || aid.move === 'bigjump' ? 'boing' : aid.move === 'breathe' ? 'snore' : 'pop');
+    narrator.say(aid.act, { interrupt: true });
+    if (n >= goal) {
+      setTimeout(async () => {
+        setLine(aid.story.length);
+        fx.confettiRain(1.5); sfx('bigSuccess');
+        await narrator.say(aid.closing);
+        setDone(true);
+      }, 1800);
+    }
+    return true;
+  };
+  const tapThing = (id: string, x: number, y: number) => {
+    if (used.includes(id) && !stay) return;
+    if (!act(x, y)) return;
+    if (!stay) setUsed((u) => [...u, id]);
+    if (aid.itemFx === 'out') fx.smoke(x, y - 60, 6);
+  };
+
+  const caption = line >= aid.story.length ? aid.closing : line >= 0 ? aid.story[line] : '';
+  const move = MOVES[aid.move];
+  const visible = things.filter((t) => stay || aid.itemFx === 'out' || !used.includes(t.id));
+  const SZ = stay ? 280 : 190;
+  const posOf = (i: number) => stay ? { x: 1020, y: 300 } : { x: 940 + (i % 3) * 215, y: 200 + Math.floor(i / 3) * 250 + (i % 2) * 40 };
+  return (
+    <div className="layer">
+      <AnimatePresence mode="wait">
+        {caption && (
+          <motion.div key={caption} initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }}
+            className="glass nq" style={{ position: 'absolute', top: 24, left: '50%', translate: '-50% 0', padding: '10px 34px', fontSize: 36, fontWeight: 700, color: 'var(--ink)', maxWidth: 1450, textAlign: 'center', zIndex: 10 }}>
+            {caption}
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <motion.div key={beat} animate={beat ? move : {}} transition={{ duration: 1 }}
+        style={{ position: 'absolute', left: CRE.x, top: CRE.y, transformOrigin: '50% 100%', cursor: tapSelf ? 'pointer' : 'default', touchAction: 'none' }}
+        onPointerDown={() => { if (tapSelf) act(face.x, face.y - 40); else if (ready && !busy.current) { sfx('giggle'); setBeat((b) => b + 1); } }}>
+        <LetterCreature letter={letter} aid={aid} size={CRE.s} talking={talking} active={talking} />
+      </motion.div>
+      <AnimatePresence>
+        {talking && (
+          <motion.div key={'say' + beat} initial={{ opacity: 0, y: 0, scale: 0.5 }} animate={{ opacity: 1, y: -50, scale: 1 }} exit={{ opacity: 0 }}
+            className="outline-text nq" style={{ position: 'absolute', left: CRE.x + CRE.s * 0.55, top: CRE.y - 70, fontSize: 64, fontWeight: 700, color: '#ffd23f', zIndex: 8, whiteSpace: 'nowrap' }}>
+            {aid.act}
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {ready && tapSelf && !done && count === 0 && (
+        <motion.div animate={{ y: [0, -18, 0], scale: [1, 0.92, 1] }} transition={{ repeat: Infinity, duration: 1 }}
+          style={{ position: 'absolute', left: CRE.x + CRE.s * 0.7, top: CRE.y + CRE.s * 0.55, fontSize: 90, pointerEvents: 'none', zIndex: 9 }}>👆</motion.div>
+      )}
+      <AnimatePresence>
+        {ready && visible.map((t) => {
+          const i = things.indexOf(t);
+          const { x, y } = posOf(i);
+          const out = aid.itemFx === 'out' && used.includes(t.id);
+          const body = t.pic
+            ? <PictureCard t={t.pic} size={SZ} />
+            : <div style={{ width: SZ, height: SZ, display: 'grid', placeItems: 'center' }}><AidThing kind={t.kind} size={SZ * 0.9} /></div>;
+          const inner = (
+            <motion.div key={stay ? count : 0} animate={stay && count ? { scale: [1, 0.86, 1.06, 1] } : { y: [0, -10, 0] }} transition={stay && count ? { duration: 0.35 } : { repeat: Infinity, duration: 1.6 + i * 0.2 }}
+              style={{ filter: out ? 'grayscale(1) brightness(.85)' : undefined, opacity: out ? 0.55 : 1 }}>{body}</motion.div>
+          );
+          if (aid.itemFx === 'pop' || aid.itemFx === 'out' || stay) {
+            return (
+              <motion.div key={t.id} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 1.7, opacity: 0, transition: { duration: 0.3 } }}
+                transition={{ type: 'spring', stiffness: 220, damping: 14, delay: rand(0, 0.3) }}
+                onPointerDown={() => tapThing(t.id, x + SZ / 2, y + SZ / 2)}
+                style={{ position: 'absolute', left: x, top: y, width: SZ, height: SZ, zIndex: 6, cursor: 'pointer', touchAction: 'none' }}>
+                {inner}
+              </motion.div>
+            );
+          }
+          return (
+            <Flyer key={t.id} id={t.id} x={x} y={y} size={SZ} mouthAt={face} onPointerDown={() => tapThing(t.id, face.x, face.y)}>{inner}</Flyer>
           );
         })}
       </AnimatePresence>
